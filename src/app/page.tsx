@@ -5,7 +5,6 @@ import Skills from "./components/skills"
 import NameAndTitle from "./components/nameAndTitle"
 import Footer from "./components/footer"
 import Decoration from "./components/decoration"
-import AboutMe from "./components/aboutMe"
 import Languages from "./components/languages"
 import Projects from "./components/projects"
 import { motion } from "framer-motion"
@@ -71,10 +70,10 @@ export default function Home() {
         <ThemeToggle />
       </div>
 
-      {/* Section 1: Intro with name and about */}
+      {/* Section 1: Intro with name, then the photo gallery */}
       <section
         id="intro"
-        className="relative min-h-screen flex flex-col justify-center items-center"
+        className="relative min-h-screen flex flex-col justify-center items-center pt-28 pb-24"
       >
         <motion.div
           className="container mx-auto px-4"
@@ -86,16 +85,17 @@ export default function Home() {
             delay: 0.2,
           }}
         >
-          <div className="grid lg:grid-cols-3 grid-cols-1 gap-10">
-            <NameAndTitle />
-            <div className="lg:col-span-2">
-              <AboutMe />
-            </div>
-          </div>
+          <NameAndTitle />
+          {/* Introduction text hidden for now. To bring it back, import
+              AboutMe from "./components/aboutMe" and render <AboutMe /> here. */}
 
-          {/* Scroll indicator */}
-          <ScrollIndicator targetId="experience" />
+          <div id="gallery" className="mt-8">
+            <Gallery showHeading={false} />
+          </div>
         </motion.div>
+
+        {/* Scroll indicator */}
+        <ScrollIndicator targetId="experience" />
       </section>
 
       {/* Section 2: Experience and education */}
@@ -136,26 +136,9 @@ export default function Home() {
         <ScrollIndicator targetId="skills" />
       </section>
 
-      {/* Section 4: Skills */}
+      {/* Section 4: Skills (last section, so no scroll arrow) */}
       <section
         id="skills"
-        className="min-h-screen flex items-center justify-center py-20 relative"
-      >
-        <motion.div
-          className="container mx-auto px-4"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <Skills />
-        </motion.div>
-        <ScrollIndicator targetId="gallery" />
-      </section>
-
-      {/* Section 5: Gallery */}
-      <section
-        id="gallery"
         className="min-h-screen flex items-center justify-center py-20"
       >
         <motion.div
@@ -165,7 +148,7 @@ export default function Home() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           viewport={{ once: true, amount: 0.3 }}
         >
-          <Gallery />
+          <Skills />
         </motion.div>
       </section>
 

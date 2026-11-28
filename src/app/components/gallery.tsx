@@ -22,7 +22,12 @@ const DRAG_FACTOR = 0.35 // degrees per pixel dragged
 const FRICTION = 0.95 // how much a flick slows down per 60fps frame
 const FRAME_MS = 1000 / 60
 
-export default function Gallery() {
+export default function Gallery({
+  showHeading = true,
+}: {
+  /** Hide the "Gallery / Just for fun" heading, e.g. when placed in the intro */
+  showHeading?: boolean
+}) {
   const rotation = useMotionValue(0)
   const reduceMotion = useReducedMotion()
 
@@ -97,13 +102,17 @@ export default function Gallery() {
   }
 
   return (
-    <section>
-      <h2 className="text-2xl font-semibold text-coffee-700 dark:text-coffee-300">
-        Gallery
-      </h2>
-      <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
-        Just for fun
-      </p>
+    <section aria-label={showHeading ? undefined : "Photo gallery"}>
+      {showHeading && (
+        <>
+          <h2 className="text-2xl font-semibold text-coffee-700 dark:text-coffee-300">
+            Gallery
+          </h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
+            Just for fun
+          </p>
+        </>
+      )}
 
       <motion.div
         ref={wheelRef}

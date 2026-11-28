@@ -4,3 +4,18 @@
 body {
   font-family: "Space Grotesk", Arial, sans-serif;
 }
+
+/* Espresso / coffee accent colour */
+@theme {
+  --color-coffee-50: #f6f1ec;
+  --color-coffee-100: #ebe0d6;
+  --color-coffee-200: #d6c0ad;
+  --color-coffee-300: #b8906f;
+  --color-coffee-400: #9c7355;
+  --color-coffee-500: #7f5a40;
+  --color-coffee-600: #684731;
+  --color-coffee-700: #553826;
+  --color-coffee-800: #3f291b;
+  --color-coffee-900: #2e1d13;
+  --color-coffee-950: #1f130c;
+}

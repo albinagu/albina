@@ -6,7 +6,7 @@ export default function Decoration() {
       className="top-0 left-0 w-full"
       viewBox="0 0 1440 100"
       preserveAspectRatio="none"
-      style={{ height: "auto", minHeight: "90px" }}
+      style={{ height: "max(140px, 10.5vw)", position: "absolute" }}
     >
       <defs>
         <motion.linearGradient
@@ -15,10 +15,11 @@ export default function Decoration() {
           y1="0%"
           x2="100%"
           y2="100%"
+          initial={{ x1: "0%", x2: "100%" }}
           animate={{
             x1: ["0%", "30%", "0%"],
             x2: ["100%", "150%", "100%"],
-            stopColor: ["#3C2570", "#A78BFA"],
+            stopColor: ["#2E1D13", "#B8906F"],
           }}
           transition={{
             duration: 8,
@@ -26,8 +27,8 @@ export default function Decoration() {
             ease: "easeInOut",
           }}
         >
-          <stop offset="0%" style={{ stopColor: "#3C2570", stopOpacity: 0 }} />
-          <stop offset="90%" style={{ stopColor: "#A78BFA", stopOpacity: 1 }} />
+          <stop offset="0%" style={{ stopColor: "#2E1D13", stopOpacity: 0 }} />
+          <stop offset="90%" style={{ stopColor: "#B8906F", stopOpacity: 1 }} />
         </motion.linearGradient>
       </defs>
 

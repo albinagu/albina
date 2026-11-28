@@ -88,7 +88,7 @@ export default function Projects() {
         style={{ cursor: "pointer" }}
         whileHover={{ y: -5, transition: { duration: 0.1 } }}
       >
-        <div className="text-4xl text-purple-700 dark:text-purple-300 font-semibold mb-5">
+        <div className="text-4xl text-coffee-700 dark:text-coffee-300 font-semibold mb-5">
           {index + 1}
         </div>
 
@@ -161,7 +161,7 @@ export default function Projects() {
                 <div className="flex flex-wrap gap-3">
                   <div className="flex-1 min-w-[160px] bg-white/30 dark:bg-gray-700/30 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-white/20 dark:border-gray-700/20">
                     <div className="flex items-center gap-2 mb-2">
-                      <BsPerson className="text-purple-600 dark:text-purple-400" />
+                      <BsPerson className="text-coffee-600 dark:text-coffee-400" />
                       <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
                         Role
                       </h3>
@@ -173,7 +173,7 @@ export default function Projects() {
 
                   <div className="flex-1 min-w-[160px] bg-white/30 dark:bg-gray-700/30 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-white/20 dark:border-gray-700/20">
                     <div className="flex items-center gap-2 mb-2">
-                      <BsCalendar className="text-purple-600 dark:text-purple-400" />
+                      <BsCalendar className="text-coffee-600 dark:text-coffee-400" />
                       <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
                         Year
                       </h3>
@@ -186,7 +186,7 @@ export default function Projects() {
 
                 <div className="bg-white/30 dark:bg-gray-700/30 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-white/20 dark:border-gray-700/20">
                   <div className="flex items-center gap-2 mb-3">
-                    <BsCode className="text-purple-600 dark:text-purple-400" />
+                    <BsCode className="text-coffee-600 dark:text-coffee-400" />
                     <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
                       Technologies
                     </h3>
@@ -195,7 +195,7 @@ export default function Projects() {
                     {project.technologies.map((tech, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1.5 text-sm bg-purple-100/70 dark:bg-purple-900/40 backdrop-blur-sm text-purple-700 dark:text-purple-300 rounded-full border border-purple-200/30 dark:border-purple-800/30"
+                        className="px-3 py-1.5 text-sm bg-coffee-100/70 dark:bg-coffee-900/40 backdrop-blur-sm text-coffee-700 dark:text-coffee-300 rounded-full border border-coffee-200/30 dark:border-coffee-800/30"
                       >
                         {tech}
                       </span>
@@ -216,7 +216,7 @@ export default function Projects() {
       {selectedProject !== null && <ProjectModal />}
 
       <div>
-        <h2 className="text-2xl font-semibold text-purple-700 dark:text-purple-300">
+        <h2 className="text-2xl font-semibold text-coffee-700 dark:text-coffee-300">
           Recent projects
         </h2>
         <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
@@ -252,7 +252,7 @@ export default function Projects() {
         <div className="flex justify-center">
           <button
             onClick={toggleSeeMore}
-            className="mt-5 text-purple-700 dark:text-purple-300 hover:text-purple-400 transition-colors cursor-pointer flex items-center gap-1"
+            className="mt-5 text-coffee-700 dark:text-coffee-300 hover:text-coffee-400 transition-colors cursor-pointer flex items-center gap-1"
           >
             {showAll ? (
               <>
@@ -267,7 +267,7 @@ export default function Projects() {
         </div>
       </div>
       <div>
-        <h2 className="text-2xl font-semibold text-purple-700 dark:text-purple-300">
+        <h2 className="text-2xl font-semibold text-coffee-700 dark:text-coffee-300">
           Other projects
         </h2>
         <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">

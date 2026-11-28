@@ -3,60 +3,157 @@ import photo1 from "../assets/personal/photo1.jpeg"
 import photo2 from "../assets/personal/photo2.jpeg"
 import photo3 from "../assets/personal/photo3.jpeg"
 import photo4 from "../assets/personal/photo4.jpeg"
-import { motion } from "framer-motion"
-import { useInView } from "react-intersection-observer"
+import { useEffect, useRef, useState } from "react"
+import {
+  motion,
+  useAnimationFrame,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+} from "framer-motion"
+
+const photos = [photo3, photo2, photo1, photo4]
+// Each photo appears twice so the wheel looks full
+const ring = [...photos, ...photos]
+const STEP = 360 / ring.length
+
+const AUTO_SPEED = 0.012 // degrees per millisecond (~30s per turn)
+const DRAG_FACTOR = 0.35 // degrees per pixel dragged
+const FRICTION = 0.95 // how much a flick slows down per 60fps frame
+const FRAME_MS = 1000 / 60
 
 export default function Gallery() {
-  const photos = [photo3, photo2, photo1, photo4]
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.5,
+  const rotation = useMotionValue(0)
+  const reduceMotion = useReducedMotion()
+
+  const [card, setCard] = useState({ w: 340, h: 440 })
+  // Hidden until the real screen size is known, so phones don't see a size jump
+  const [measured, setMeasured] = useState(false)
+  const wheelRef = useRef<HTMLDivElement>(null)
+  const inView = useInView(wheelRef)
+  const dragging = useRef(false)
+  const lastX = useRef(0)
+  const lastT = useRef(0)
+  const velocity = useRef(0)
+
+  // Smaller cards on phones
+  useEffect(() => {
+    const update = () =>
+      setCard(window.innerWidth < 640 ? { w: 210, h: 275 } : { w: 340, h: 440 })
+    update()
+    setMeasured(true)
+    window.addEventListener("resize", update)
+    return () => window.removeEventListener("resize", update)
+  }, [])
+
+  const radius = Math.round(card.w / 2 / Math.tan(Math.PI / ring.length)) + 24
+
+  useAnimationFrame((_, delta) => {
+    // Nothing to animate while off-screen or while being dragged
+    if (!inView || dragging.current) return
+
+    // Momentum after a flick (decay scaled by frame time so 60Hz and 120Hz feel the same)
+    if (Math.abs(velocity.current) > 0.002) {
+      rotation.set(rotation.get() + velocity.current * delta)
+      velocity.current *= FRICTION ** (delta / FRAME_MS)
+      return
+    }
+    velocity.current = 0
+
+    // Slow automatic spin
+    if (!reduceMotion) {
+      rotation.set(rotation.get() + AUTO_SPEED * delta)
+    }
   })
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    // Only the main mouse button drags (right-click would open a menu and lose the release)
+    if (e.pointerType === "mouse" && e.button !== 0) return
+    dragging.current = true
+    velocity.current = 0
+    lastX.current = e.clientX
+    lastT.current = e.timeStamp
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (!dragging.current) return
+    const dx = e.clientX - lastX.current
+    const dt = Math.max(e.timeStamp - lastT.current, 1)
+    rotation.set(rotation.get() + dx * DRAG_FACTOR)
+    velocity.current = (dx * DRAG_FACTOR) / dt
+    lastX.current = e.clientX
+    lastT.current = e.timeStamp
+  }
+
+  const onPointerUp = (e: React.PointerEvent) => {
+    if (!dragging.current) return
+    dragging.current = false
+    // No flick if the pointer was held still before letting go
+    if (e.timeStamp - lastT.current > 80) velocity.current = 0
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId)
+    }
+  }
 
   return (
     <section>
-      <h2 className="text-2xl font-semibold text-purple-700 dark:text-purple-300">
+      <h2 className="text-2xl font-semibold text-coffee-700 dark:text-coffee-300">
         Gallery
       </h2>
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
-        Just for fun
+        Just for fun — drag to spin
       </p>
+
       <motion.div
-        ref={ref}
-        className="grid grid-cols-2 lg:grid-cols-4 gap-5"
-        initial="hidden"
-        animate={inView ? "show" : "hidden"}
-        variants={{
-          hidden: { opacity: 0 },
-          show: {
-            opacity: 1,
-            transition: {
-              staggerChildren: 0.2,
-            },
-          },
+        ref={wheelRef}
+        className="relative overflow-x-clip py-10 select-none cursor-grab active:cursor-grabbing"
+        style={{
+          perspective: 1700,
+          touchAction: "pan-y",
+          visibility: measured ? "visible" : "hidden",
         }}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8 }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onLostPointerCapture={() => (dragging.current = false)}
       >
-        {photos.map((photo, index) => {
-          return (
-            <motion.div
+        <motion.div
+          className="relative mx-auto"
+          style={{
+            width: card.w,
+            height: card.h,
+            transformStyle: "preserve-3d",
+            z: -radius,
+            rotateY: rotation,
+          }}
+        >
+          {ring.map((photo, index) => (
+            <div
               key={index}
-              variants={{
-                hidden: { opacity: 0, y: 20 },
-                show: {
-                  opacity: 1,
-                  y: 0,
-                },
+              // The second copy of each photo is decorative; hide it from screen readers
+              aria-hidden={index >= photos.length}
+              className="absolute inset-0 rounded-lg overflow-hidden border border-coffee-300/30 shadow-lg shadow-black/20"
+              style={{
+                transform: `rotateY(${index * STEP}deg) translateZ(${radius}px)`,
               }}
-              className="border border-gray-400/50 rounded-lg overflow-hidden"
             >
               <Image
                 src={photo}
-                className="w-full h-full object-cover object-center"
-                alt="Image"
+                fill
+                sizes="(max-width: 640px) 210px, 340px"
+                draggable={false}
+                className="object-cover object-center pointer-events-none"
+                alt="Personal photo"
               />
-            </motion.div>
-          )
-        })}
+            </div>
+          ))}
+        </motion.div>
       </motion.div>
     </section>
   )

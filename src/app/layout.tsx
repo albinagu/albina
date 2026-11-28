@@ -10,20 +10,14 @@ const grotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "Albina | Web Developer",
   description: "Portfolio page",
-  metadataBase: new URL("https://bina.is"),
+  metadataBase: new URL("https://albeans.netlify.app"),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://bina.is",
+    url: "/",
     title: "Albina | Web Developer",
     siteName: "My portfolio page",
-    images: [
-      {
-        url: "https://bina.is/assets/personal/photo3.png",
-        width: 200,
-        alt: "my image",
-      },
-    ],
+    // The link preview image comes from opengraph-image.jpg next to this file
   },
 }
 

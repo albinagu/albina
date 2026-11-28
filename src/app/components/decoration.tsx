@@ -6,7 +6,7 @@ export default function Decoration() {
       className="top-0 left-0 w-full"
       viewBox="0 0 1440 100"
       preserveAspectRatio="none"
-      style={{ height: "max(140px, 10.5vw)", position: "absolute" }}
+      style={{ height: "max(190px, 14vw)", position: "absolute" }}
     >
       <defs>
         <motion.linearGradient

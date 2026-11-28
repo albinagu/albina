@@ -19,7 +19,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="bg-coffee-950 py-5 sm:mt-30 mt-15">
+    <footer className="bg-coffee-950 py-5 mt-12 sm:mt-16">
       <div className="container mx-auto px-4 flex justify-between items-center">
         <h2 className="font-semibold text-white dark:text-coffee-300">
           Let&apos;s connect!

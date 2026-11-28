@@ -5,7 +5,7 @@ export default function Skills() {
   return (
     <section>
       <h2 className="text-2xl font-semibold text-coffee-700 dark:text-coffee-300 mb-4">
-        Main skills
+        Skills
       </h2>
       <ul className="grid sm:grid-cols-3 grid-cols-2 sm:text-lg">
         {skills.map((skill) => (

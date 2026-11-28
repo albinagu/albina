@@ -211,7 +211,7 @@ export default function Projects() {
   }
 
   return (
-    <section className="flex flex-col sm:gap-30 gap-15 sm:mt-0 mt-15">
+    <section className="flex flex-col gap-24 sm:gap-32">
       {/* Render the project modal */}
       {selectedProject !== null && <ProjectModal />}
 

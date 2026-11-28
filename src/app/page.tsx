@@ -12,48 +12,30 @@ import Gallery from "./components/gallery"
 import ThemeToggle from "./components/themeToggle"
 import CursorGlow from "./components/cursorGlow"
 
-// Reusable scroll indicator component
-const ScrollIndicator = ({ targetId }: { targetId: string }) => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id)
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
-    }
-  }
+// The Projects section is hidden for now. Set to true to show it again.
+const SHOW_PROJECTS = false
 
-  return (
-    <div className="absolute bottom-10 left-0 right-0 flex justify-center">
-      <div
-        className="animate-bounce cursor-pointer"
-        onClick={() => scrollToSection(targetId)}
-        aria-label={`Scroll to ${targetId} section`}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault()
-            scrollToSection(targetId)
-          }
-        }}
-      >
-        <svg
-          className="w-6 h-6 text-coffee-500 dark:text-coffee-300 hover:text-coffee-700 dark:hover:text-coffee-100 transition-colors"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 14l-7 7m0 0l-7-7m7 7V3"
-          />
-        </svg>
-      </div>
-    </div>
-  )
-}
+// A content section below the intro: same spacing everywhere, and a gentle
+// fade-in the first time it scrolls into view
+const Section = ({
+  id,
+  children,
+}: {
+  id: string
+  children: React.ReactNode
+}) => (
+  <section id={id} className="py-12 sm:py-16">
+    <motion.div
+      className="container mx-auto px-4"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.3 }}
+    >
+      {children}
+    </motion.div>
+  </section>
+)
 
 export default function Home() {
   return (
@@ -70,13 +52,14 @@ export default function Home() {
         <ThemeToggle />
       </div>
 
-      {/* Section 1: Intro with name, then the photo gallery */}
+      {/* Intro with name, then the photo gallery.
+          Fills exactly the first screen; the gallery is centred in the space under the name. */}
       <section
         id="intro"
-        className="relative min-h-screen flex flex-col justify-center items-center pt-28 pb-24"
+        className="flex h-screen supports-[height:100svh]:h-svh min-h-[560px] flex-col pt-28 pb-4"
       >
         <motion.div
-          className="container mx-auto px-4"
+          className="container mx-auto flex min-h-0 flex-1 flex-col px-4"
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
@@ -89,68 +72,37 @@ export default function Home() {
           {/* Introduction text hidden for now. To bring it back, import
               AboutMe from "./components/aboutMe" and render <AboutMe /> here. */}
 
-          <div id="gallery" className="mt-8">
-            <Gallery showHeading={false} />
+          <div
+            id="gallery"
+            className="mt-8 flex min-h-0 flex-1 flex-col justify-center"
+          >
+            <Gallery showHeading={false} fitToParent />
           </div>
         </motion.div>
-
-        {/* Scroll indicator */}
-        <ScrollIndicator targetId="experience" />
       </section>
 
-      {/* Section 2: Experience and education */}
-      <section
-        id="experience"
-        className="min-h-screen flex items-center justify-center py-20 relative"
-      >
-        <motion.div
-          className="container mx-auto px-4"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            <Experience />
-            <Education />
-            <Languages />
-          </div>
-        </motion.div>
-        <ScrollIndicator targetId="projects" />
-      </section>
+      {/* Each section lists its entries in the same 3 columns, so everything lines up */}
+      <Section id="skills">
+        <Skills />
+      </Section>
 
-      {/* Section 3: Projects */}
-      <section
-        id="projects"
-        className="min-h-screen flex items-center justify-center py-20 relative"
-      >
-        <motion.div
-          className="container mx-auto px-4 w-full"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true, amount: 0.3 }}
-        >
+      <Section id="experience">
+        <Experience />
+      </Section>
+
+      <Section id="education">
+        <Education />
+      </Section>
+
+      <Section id="languages">
+        <Languages />
+      </Section>
+
+      {SHOW_PROJECTS && (
+        <Section id="projects">
           <Projects />
-        </motion.div>
-        <ScrollIndicator targetId="skills" />
-      </section>
-
-      {/* Section 4: Skills (last section, so no scroll arrow) */}
-      <section
-        id="skills"
-        className="min-h-screen flex items-center justify-center py-20"
-      >
-        <motion.div
-          className="container mx-auto px-4"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <Skills />
-        </motion.div>
-      </section>
+        </Section>
+      )}
 
       <Footer />
     </div>

@@ -22,12 +22,19 @@ const DRAG_FACTOR = 0.35 // degrees per pixel dragged
 const FRICTION = 0.95 // how much a flick slows down per 60fps frame
 const FRAME_MS = 1000 / 60
 
+const WHEEL_PADDING = 80 // the wheel's vertical padding (py-10 = 40px top + bottom)
+const MIN_CARD_HEIGHT = 150 // small enough that the wheel always fits the first screen, even on 320×568 phones
+
 export default function Gallery({
   showHeading = true,
+  fitToParent = false,
 }: {
   /** Hide the "Gallery / Just for fun" heading, e.g. when placed in the intro */
   showHeading?: boolean
+  /** Shrink the photos so the wheel fits the height of its parent element */
+  fitToParent?: boolean
 }) {
+  const rootRef = useRef<HTMLElement>(null)
   const rotation = useMotionValue(0)
   const reduceMotion = useReducedMotion()
 
@@ -41,15 +48,28 @@ export default function Gallery({
   const lastT = useRef(0)
   const velocity = useRef(0)
 
-  // Smaller cards on phones
+  // Smaller cards on phones; with fitToParent, also shrink them to fit the available height
   useEffect(() => {
-    const update = () =>
-      setCard(window.innerWidth < 640 ? { w: 210, h: 275 } : { w: 340, h: 440 })
+    const parent = rootRef.current?.parentElement
+    const update = () => {
+      const base =
+        window.innerWidth < 640 ? { w: 210, h: 275 } : { w: 340, h: 440 }
+      if (!fitToParent || !parent) return setCard(base)
+      const available = parent.clientHeight - WHEEL_PADDING
+      const h = Math.max(MIN_CARD_HEIGHT, Math.min(base.h, available))
+      setCard({ w: Math.round((base.w * h) / base.h), h: Math.round(h) })
+    }
     update()
     setMeasured(true)
     window.addEventListener("resize", update)
-    return () => window.removeEventListener("resize", update)
-  }, [])
+    // The space under the name can change without a window resize (e.g. fonts loading)
+    const observer = fitToParent && parent ? new ResizeObserver(update) : null
+    if (observer && parent) observer.observe(parent)
+    return () => {
+      window.removeEventListener("resize", update)
+      observer?.disconnect()
+    }
+  }, [fitToParent])
 
   const radius = Math.round(card.w / 2 / Math.tan(Math.PI / ring.length)) + 24
 
@@ -102,7 +122,10 @@ export default function Gallery({
   }
 
   return (
-    <section aria-label={showHeading ? undefined : "Photo gallery"}>
+    <section
+      ref={rootRef}
+      aria-label={showHeading ? undefined : "Photo gallery"}
+    >
       {showHeading && (
         <>
           <h2 className="text-2xl font-semibold text-coffee-700 dark:text-coffee-300">

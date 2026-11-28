@@ -102,7 +102,7 @@ export default function Gallery() {
         Gallery
       </h2>
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
-        Just for fun — drag to spin
+        Just for fun
       </p>
 
       <motion.div

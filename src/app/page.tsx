@@ -81,9 +81,9 @@ export default function Home() {
             delay: 0.2,
           }}
         >
-          <div className="grid sm:grid-cols-3 grid-cols-1 gap-10">
+          <div className="grid lg:grid-cols-3 grid-cols-1 gap-10">
             <NameAndTitle />
-            <div className="sm:col-span-2">
+            <div className="lg:col-span-2">
               <AboutMe />
             </div>
           </div>

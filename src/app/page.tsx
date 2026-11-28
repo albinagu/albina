@@ -11,6 +11,7 @@ import Projects from "./components/projects"
 import { motion } from "framer-motion"
 import Gallery from "./components/gallery"
 import ThemeToggle from "./components/themeToggle"
+import CursorGlow from "./components/cursorGlow"
 
 // Reusable scroll indicator component
 const ScrollIndicator = ({ targetId }: { targetId: string }) => {
@@ -57,7 +58,11 @@ const ScrollIndicator = ({ targetId }: { targetId: string }) => {
 
 export default function Home() {
   return (
-    <div className="bg-coffee-50 dark:bg-black dark:text-white min-h-screen">
+    // "isolate" lets the cursor glow sit above this background but below the content
+    <div className="relative isolate bg-coffee-50 dark:bg-black dark:text-white min-h-screen">
+      {/* Soft glow that follows the mouse */}
+      <CursorGlow />
+
       {/* Decoration at the very top of the page */}
       <Decoration />
 

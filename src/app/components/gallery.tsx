@@ -53,7 +53,7 @@ export default function Gallery({
     const parent = rootRef.current?.parentElement
     const update = () => {
       const base =
-        window.innerWidth < 640 ? { w: 210, h: 275 } : { w: 340, h: 440 }
+        window.innerWidth < 640 ? { w: 250, h: 328 } : { w: 340, h: 440 }
       if (!fitToParent || !parent) return setCard(base)
       const available = parent.clientHeight - WHEEL_PADDING
       const h = Math.max(MIN_CARD_HEIGHT, Math.min(base.h, available))
@@ -178,7 +178,7 @@ export default function Gallery({
               <Image
                 src={photo}
                 fill
-                sizes="(max-width: 640px) 210px, 340px"
+                sizes="(max-width: 640px) 250px, 340px"
                 draggable={false}
                 className="object-cover object-center pointer-events-none"
                 alt="Personal photo"

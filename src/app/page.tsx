@@ -48,7 +48,9 @@ export default function Home() {
       <Decoration />
 
       {/* Fixed theme toggle that stays visible while scrolling */}
-      <div className="fixed top-20 right-10 z-50">
+      {/* On phones it sits in the top-right corner, clear of the name (and of the notch);
+          from tablet size up it keeps its original spot */}
+      <div className="fixed z-50 top-[max(1rem,env(safe-area-inset-top))] right-4 md:top-20 md:right-10">
         <ThemeToggle />
       </div>
 

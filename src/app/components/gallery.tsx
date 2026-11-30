@@ -128,10 +128,10 @@ export default function Gallery({
     >
       {showHeading && (
         <>
-          <h2 className="text-2xl font-semibold text-coffee-700 dark:text-coffee-300">
+          <h2 className="text-2xl sm:text-3xl text-coffee-700 dark:text-coffee-300">
             Gallery
           </h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
+          <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mb-5">
             Just for fun
           </p>
         </>

@@ -19,3 +19,20 @@ body {
   --color-coffee-900: #2e1d13;
   --color-coffee-950: #1f130c;
 }
+
+/* Skills row: slides the doubled list left by half its width, so it loops seamlessly */
+@keyframes skills-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.skills-marquee {
+  animation: skills-marquee 70s linear infinite;
+}
+/* Stop while someone hovers, so they can read a skill */
+.skills-row:hover .skills-marquee {
+  animation-play-state: paused;
+}
+/* People who ask for less motion get a still row they can swipe instead */
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee { animation: none; }
+}

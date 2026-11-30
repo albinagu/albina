@@ -216,10 +216,10 @@ export default function Projects() {
       {selectedProject !== null && <ProjectModal />}
 
       <div>
-        <h2 className="text-2xl font-semibold text-coffee-700 dark:text-coffee-300">
+        <h2 className="text-2xl sm:text-3xl text-coffee-700 dark:text-coffee-300">
           Recent projects
         </h2>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
+        <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mb-5">
           Digital Iceland
         </p>
         <motion.div layout className="grid grid-cols-2 xl:grid-cols-3 gap-5">
@@ -267,20 +267,20 @@ export default function Projects() {
         </div>
       </div>
       <div>
-        <h2 className="text-2xl font-semibold text-coffee-700 dark:text-coffee-300">
+        <h2 className="text-2xl sm:text-3xl text-coffee-700 dark:text-coffee-300">
           Other projects
         </h2>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
+        <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mb-5">
           Kosmos & Kaos and Novomatic
         </p>
-        <p className="sm:text-lg">
+        <p className="text-lg sm:text-xl">
           My previous projects{" "}
           <MdAlternateEmail className="inline-block text-xs" />
           Kosmos & Kaos include various frontend work for different clients,
           such as Kringlan (building both their website and app), Herjólfur,
           Aðaltorg, Alþingi and others.
         </p>
-        <p className="sm:text-lg pt-5">
+        <p className="text-lg sm:text-xl pt-5">
           My projects <MdAlternateEmail className="inline-block text-xs" />
           Novomatic included various frontend / fullstack work for implementing
           solutions used to service lottery games and administration around it.

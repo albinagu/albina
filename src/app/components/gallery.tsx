@@ -1,3 +1,5 @@
+"use client"
+
 import Image from "next/image"
 import photo1 from "../assets/personal/photo1.jpeg"
 import photo2 from "../assets/personal/photo2.jpeg"
@@ -12,12 +14,17 @@ import {
   useReducedMotion,
 } from "framer-motion"
 
-const photos = [photo3, photo2, photo1, photo4]
+const photos = [
+  { src: photo3, alt: "Albina by a lake among mountains, with flowers in front" },
+  { src: photo2, alt: "A mountain seen from a car, phone reflected in the side mirror" },
+  { src: photo1, alt: "Bathing in a steaming hot spring between rocky cliffs" },
+  { src: photo4, alt: "A laptop, headphones, coffee and Júní notebooks on a desk" },
+]
 // Each photo appears twice so the wheel looks full
 const ring = [...photos, ...photos]
 const STEP = 360 / ring.length
 
-const AUTO_SPEED = 0.012 // degrees per millisecond (~30s per turn)
+const AUTO_SPEED = 0.0072 // degrees per millisecond (~50s per turn)
 const DRAG_FACTOR = 0.35 // degrees per pixel dragged
 const FRICTION = 0.95 // how much a flick slows down per 60fps frame
 const FRAME_MS = 1000 / 60
@@ -128,10 +135,10 @@ export default function Gallery({
     >
       {showHeading && (
         <>
-          <h2 className="text-2xl sm:text-3xl text-coffee-700 dark:text-coffee-300">
+          <h2 className="text-2xl sm:text-3xl text-coffee-300">
             Gallery
           </h2>
-          <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mb-5">
+          <p className="text-sm sm:text-base text-gray-400 mb-5">
             Just for fun
           </p>
         </>
@@ -161,6 +168,7 @@ export default function Gallery({
             width: card.w,
             height: card.h,
             transformStyle: "preserve-3d",
+            willChange: "transform",
             z: -radius,
             rotateY: rotation,
           }}
@@ -174,16 +182,20 @@ export default function Gallery({
               className="absolute inset-0 glass-card glass-card--flat p-2.5"
               style={{
                 transform: `rotateY(${index * STEP}deg) translateZ(${radius}px)`,
+                // Keeps each card on its own steady layer so it is not redrawn mid-spin (flicker)
+                willChange: "transform",
               }}
             >
               <div className="relative w-full h-full rounded-[0.4rem] overflow-hidden">
                 <Image
-                  src={photo}
+                  src={photo.src}
                   fill
+                  priority
+                  placeholder="blur"
                   sizes="(max-width: 640px) 250px, 340px"
                   draggable={false}
                   className="object-cover object-center pointer-events-none"
-                  alt="Personal photo"
+                  alt={photo.alt}
                 />
                 {/* Light sheen across the photo, like it sits under glass */}
                 <span className="absolute inset-0 bg-gradient-to-br from-white/25 via-white/0 to-white/5 pointer-events-none" />

@@ -43,7 +43,7 @@ export default function Experience() {
 
   return (
     <section>
-      <h2 className="text-2xl sm:text-3xl text-coffee-700 dark:text-coffee-300 mb-4">
+      <h2 className="text-2xl sm:text-3xl text-coffee-300 mb-4">
         Experience
       </h2>
       <div className="grid gap-4 sm:grid-cols-2 text-lg sm:text-xl">
@@ -51,12 +51,12 @@ export default function Experience() {
           <div key={job.company} className="glass-card p-5">
             <h3>{job.title}</h3>
             <p>{job.company}</p>
-            <p className="mt-2 text-sm sm:text-base text-gray-500 dark:text-gray-400">
+            <p className="mt-2 text-sm sm:text-base text-gray-400">
               {formatMonth(job.start)} – {job.end ? formatMonth(job.end) : "Present"}
               {(job.end || now) && (
                 <>
                   <span className="mx-1.5">·</span>
-                  <span className="text-coffee-600 dark:text-coffee-300">
+                  <span className="text-coffee-300">
                     {duration(job.start, job.end, now ?? new Date())}
                   </span>
                 </>

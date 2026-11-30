@@ -1,3 +1,5 @@
+"use client"
+
 import { projects } from "../data"
 import { useState, useRef, useEffect, useCallback } from "react"
 import { motion, AnimatePresence } from "framer-motion"
@@ -88,13 +90,13 @@ export default function Projects() {
         style={{ cursor: "pointer" }}
         whileHover={{ y: -5, transition: { duration: 0.1 } }}
       >
-        <div className="text-4xl text-coffee-700 dark:text-coffee-300 font-semibold mb-5">
+        <div className="text-4xl text-coffee-300 font-semibold mb-5">
           {index + 1}
         </div>
 
         <div className="mt-2">
           <p className="sm:text-lg font-semibold">{project.name}</p>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-sm text-gray-400">
             {project.shortDesc}
           </p>
         </div>
@@ -118,7 +120,7 @@ export default function Projects() {
         >
           <motion.div
             ref={modalRef}
-            className="bg-white/90 dark:bg-black dark:border-gray-400/50 backdrop-blur-lg rounded-xl max-w-3xl w-[95%] sm:w-full max-h-[85vh] mt-4 sm:mt-0 overflow-y-auto shadow-xl border border-white/20"
+            className="bg-black border-gray-400/50 backdrop-blur-lg rounded-xl max-w-3xl w-[95%] sm:w-full max-h-[85vh] mt-4 sm:mt-0 overflow-y-auto shadow-xl border"
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
@@ -127,7 +129,7 @@ export default function Projects() {
             <div className="p-5 sm:p-10 pb-10 sm:pb-15 relative">
               <button
                 onClick={() => toggleProjectModal(null)}
-                className="absolute top-3 right-3 sm:top-4 sm:right-4 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-1 bg-gray-100/50 dark:bg-gray-800/50 rounded-full"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 text-gray-400 hover:text-gray-200 p-1 bg-gray-800/50 rounded-full"
                 aria-label="Close modal"
               >
                 <MdClose size={25} />
@@ -135,10 +137,10 @@ export default function Projects() {
 
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-5 gap-4 mt-6 sm:mt-0">
                 <div className="flex-grow">
-                  <h2 className="text-xl sm:text-2xl font-bold text-gray-800 dark:text-gray-100">
+                  <h2 className="text-xl sm:text-2xl font-bold text-gray-100">
                     {project.name}
                   </h2>
-                  <p className="text-gray-500 dark:text-gray-400 text-sm sm:text-base">
+                  <p className="text-gray-400 text-sm sm:text-base">
                     {project.shortDesc}
                   </p>
                 </div>
@@ -154,40 +156,40 @@ export default function Projects() {
               </div>
 
               <div className="space-y-4">
-                <div className="bg-white/40 dark:bg-gray-800/40 backdrop-blur-sm rounded-lg p-4 sm:p-5 text-gray-700 dark:text-gray-300 shadow-sm border border-white/20 dark:border-gray-700/30">
+                <div className="bg-gray-800/40 backdrop-blur-sm rounded-lg p-4 sm:p-5 text-gray-300 shadow-sm border border-gray-700/30">
                   <p className="text-sm sm:text-base">{project.description}</p>
                 </div>
 
                 <div className="flex flex-wrap gap-3">
-                  <div className="flex-1 min-w-[160px] bg-white/30 dark:bg-gray-700/30 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-white/20 dark:border-gray-700/20">
+                  <div className="flex-1 min-w-[160px] bg-gray-700/30 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-gray-700/20">
                     <div className="flex items-center gap-2 mb-2">
-                      <BsPerson className="text-coffee-600 dark:text-coffee-400" />
-                      <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      <BsPerson className="text-coffee-400" />
+                      <h3 className="text-sm font-medium text-gray-300">
                         Role
                       </h3>
                     </div>
-                    <p className="text-gray-700 dark:text-gray-300">
+                    <p className="text-gray-300">
                       {project.role}
                     </p>
                   </div>
 
-                  <div className="flex-1 min-w-[160px] bg-white/30 dark:bg-gray-700/30 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-white/20 dark:border-gray-700/20">
+                  <div className="flex-1 min-w-[160px] bg-gray-700/30 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-gray-700/20">
                     <div className="flex items-center gap-2 mb-2">
-                      <BsCalendar className="text-coffee-600 dark:text-coffee-400" />
-                      <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      <BsCalendar className="text-coffee-400" />
+                      <h3 className="text-sm font-medium text-gray-300">
                         Year
                       </h3>
                     </div>
-                    <p className="text-gray-700 dark:text-gray-300">
+                    <p className="text-gray-300">
                       {project.year}
                     </p>
                   </div>
                 </div>
 
-                <div className="bg-white/30 dark:bg-gray-700/30 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-white/20 dark:border-gray-700/20">
+                <div className="bg-gray-700/30 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-gray-700/20">
                   <div className="flex items-center gap-2 mb-3">
-                    <BsCode className="text-coffee-600 dark:text-coffee-400" />
-                    <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <BsCode className="text-coffee-400" />
+                    <h3 className="text-sm font-medium text-gray-300">
                       Technologies
                     </h3>
                   </div>
@@ -195,7 +197,7 @@ export default function Projects() {
                     {project.technologies.map((tech, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1.5 text-sm bg-coffee-100/70 dark:bg-coffee-900/40 backdrop-blur-sm text-coffee-700 dark:text-coffee-300 rounded-full border border-coffee-200/30 dark:border-coffee-800/30"
+                        className="px-3 py-1.5 text-sm bg-coffee-900/40 backdrop-blur-sm text-coffee-300 rounded-full border border-coffee-800/30"
                       >
                         {tech}
                       </span>
@@ -216,10 +218,10 @@ export default function Projects() {
       {selectedProject !== null && <ProjectModal />}
 
       <div>
-        <h2 className="text-2xl sm:text-3xl text-coffee-700 dark:text-coffee-300">
+        <h2 className="text-2xl sm:text-3xl text-coffee-300">
           Recent projects
         </h2>
-        <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mb-5">
+        <p className="text-sm sm:text-base text-gray-400 mb-5">
           Digital Iceland
         </p>
         <motion.div layout className="grid grid-cols-2 xl:grid-cols-3 gap-5">
@@ -252,7 +254,7 @@ export default function Projects() {
         <div className="flex justify-center">
           <button
             onClick={toggleSeeMore}
-            className="mt-5 text-coffee-700 dark:text-coffee-300 hover:text-coffee-400 transition-colors cursor-pointer flex items-center gap-1"
+            className="mt-5 text-coffee-300 hover:text-coffee-400 transition-colors cursor-pointer flex items-center gap-1"
           >
             {showAll ? (
               <>
@@ -267,10 +269,10 @@ export default function Projects() {
         </div>
       </div>
       <div>
-        <h2 className="text-2xl sm:text-3xl text-coffee-700 dark:text-coffee-300">
+        <h2 className="text-2xl sm:text-3xl text-coffee-300">
           Other projects
         </h2>
-        <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mb-5">
+        <p className="text-sm sm:text-base text-gray-400 mb-5">
           Kosmos & Kaos and Novomatic
         </p>
         <p className="text-lg sm:text-xl">

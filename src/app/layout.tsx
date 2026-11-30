@@ -9,7 +9,8 @@ const grotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "Albina | Web Developer",
-  description: "Portfolio page",
+  description:
+    "Albina Guseynova, a web developer in Reykjavík, Iceland. Experience, education, skills and a few photos.",
   metadataBase: new URL("https://albeans.netlify.app"),
   openGraph: {
     type: "website",
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     siteName: "My portfolio page",
     // The link preview image comes from opengraph-image.jpg next to this file
   },
+  twitter: { card: "summary_large_image" },
 }
 
 export default function RootLayout({
@@ -29,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${grotesk.variable} antialiased bg-white dark:bg-black min-h-screen`}
+        className={`${grotesk.variable} antialiased bg-black min-h-screen`}
       >
         {children}
       </body>

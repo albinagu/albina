@@ -45,19 +45,20 @@ body {
 }
 
 @layer components {
-/* Liquid glass card: see-through, blurred, with a bright rim and a soft light reflection */
+/* Liquid glass card in cool coffee tones: mocha-tinted glass fading to dark roast, blurred,
+   with a creamy rim and a warm light reflection */
 .glass-card {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   border-radius: 1rem;
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.03));
+  background: linear-gradient(135deg, rgb(168 146 128 / 0.1), rgb(74 60 50 / 0.1) 55%, rgb(40 32 27 / 0.22));
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
   box-shadow:
-    inset 0 1px 1px rgb(255 255 255 / 0.08),
-    inset 0 -1px 1px rgb(255 255 255 / 0.03),
-    0 12px 32px -12px rgb(0 0 0 / 0.7);
+    inset 0 1px 1px rgb(228 222 216 / 0.06),
+    inset 0 -1px 1px rgb(168 146 128 / 0.06),
+    0 12px 32px -12px rgb(26 21 18 / 0.85);
 }
 /* Rim of light that is brightest at the top-left and fades around the edge */
 .glass-card::before {
@@ -66,7 +67,7 @@ body {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.03) 45%, rgb(255 255 255 / 0) 65%, rgb(255 255 255 / 0.07));
+  background: linear-gradient(135deg, rgb(228 222 216 / 0.14), rgb(168 146 128 / 0.04) 45%, rgb(168 146 128 / 0) 65%, rgb(168 146 128 / 0.06));
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   pointer-events: none;
 }
@@ -76,22 +77,22 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.08), transparent 55%);
+  background: radial-gradient(120% 80% at 0% 0%, rgb(228 222 216 / 0.04), transparent 55%);
   pointer-events: none;
 }
 
 /* Lighter glass for 3D-rotated cards (the spinning wheel). Blur, the masked rim and the
    reflection layer are costly to redraw every frame and cause flicker, so this uses a plain
-   thin light border instead. Back sides stay visible, as the wheel shows them on purpose. */
+   thin mocha border instead. Back sides stay visible, as the wheel shows them on purpose. */
 .glass-card--flat {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  border: 1px solid rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(168 146 128 / 0.18);
   /* No outer shadow: it reaches past the card edge into the next card in the ring, the browser
      cannot tell which is in front, and the edges flicker. Inner highlights stay. */
   box-shadow:
-    inset 0 1px 1px rgb(255 255 255 / 0.08),
-    inset 0 -1px 1px rgb(255 255 255 / 0.03);
+    inset 0 1px 1px rgb(228 222 216 / 0.06),
+    inset 0 -1px 1px rgb(168 146 128 / 0.06);
 }
 .glass-card--flat::before,
 .glass-card--flat::after {

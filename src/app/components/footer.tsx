@@ -5,25 +5,25 @@ import Link from "next/link"
 export default function Footer() {
   const icons = [
     {
-      icon: <FaLinkedinIn className="w-4 h-4" />,
+      icon: <FaLinkedinIn className="w-5 h-5" />,
       url: "https://www.linkedin.com/in/albina-guseynova-74104b137/",
       label: "LinkedIn",
     },
     {
-      icon: <FaRegEnvelope className="w-4 h-4" />,
+      icon: <FaRegEnvelope className="w-5 h-5" />,
       url: "mailto:gsnvalbina@gmail.com",
       label: "Email",
     },
     {
-      icon: <FaInstagram className="w-4 h-4" />,
+      icon: <FaInstagram className="w-5 h-5" />,
       url: "https://www.instagram.com/albinaguseynova",
       label: "Instagram",
     },
   ]
 
   return (
-    <footer className="bg-coffee-950 py-5 mt-12 sm:mt-16">
-      <div className="container mx-auto px-4 flex justify-center items-center gap-4">
+    <footer className="pt-10 pb-12 mt-16 sm:mt-24">
+      <div className="container mx-auto px-4 flex justify-center items-center gap-6">
         {icons.map(({ icon, url, label }) => (
           <Link
             key={url}
@@ -31,7 +31,8 @@ export default function Footer() {
             target={url.startsWith("mailto:") ? undefined : "_blank"}
             rel="noopener noreferrer"
             aria-label={label}
-            className="grid place-items-center w-10 h-10 rounded-full bg-gradient-to-br from-coffee-400 to-coffee-700 text-white shadow-lg shadow-black/40 ring-1 ring-white/10 transition-all duration-200 hover:brightness-110 active:scale-95"
+            // Small round liquid glass buttons, matching the cards
+            className="glass-card grid place-items-center w-12 h-12 rounded-full text-coffee-100 transition-[filter,scale] duration-200 hover:brightness-125 hover:scale-105 active:scale-95"
           >
             {icon}
           </Link>

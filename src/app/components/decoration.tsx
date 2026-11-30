@@ -5,7 +5,7 @@ export default function Decoration() {
     // On phones the wave is drawn 1.5× as wide and clipped, so fewer, wider curves show
     <div className="absolute top-0 left-0 w-full overflow-hidden pointer-events-none">
       <motion.svg
-        className="block -ml-[50%] sm:ml-0 w-[150%] max-w-none h-[160px] sm:w-full sm:h-[max(190px,14vw)]"
+        className="block -ml-[50%] sm:ml-0 w-[150%] max-w-none h-[220px] sm:w-full sm:h-[max(190px,14vw)]"
         viewBox="0 0 1440 100"
         preserveAspectRatio="none"
       >

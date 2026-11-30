@@ -170,19 +170,24 @@ export default function Gallery({
               key={index}
               // The second copy of each photo is decorative; hide it from screen readers
               aria-hidden={index >= photos.length}
-              className="absolute inset-0 rounded-lg overflow-hidden border border-coffee-300/30 shadow-lg shadow-black/20"
+              // Glass frame without blur: blur behind 3D-rotated cards is slow and glitchy
+              className="absolute inset-0 glass-card glass-card--flat p-2.5"
               style={{
                 transform: `rotateY(${index * STEP}deg) translateZ(${radius}px)`,
               }}
             >
-              <Image
-                src={photo}
-                fill
-                sizes="(max-width: 640px) 250px, 340px"
-                draggable={false}
-                className="object-cover object-center pointer-events-none"
-                alt="Personal photo"
-              />
+              <div className="relative w-full h-full rounded-[0.4rem] overflow-hidden">
+                <Image
+                  src={photo}
+                  fill
+                  sizes="(max-width: 640px) 250px, 340px"
+                  draggable={false}
+                  className="object-cover object-center pointer-events-none"
+                  alt="Personal photo"
+                />
+                {/* Light sheen across the photo, like it sits under glass */}
+                <span className="absolute inset-0 bg-gradient-to-br from-white/25 via-white/0 to-white/5 pointer-events-none" />
+              </div>
             </div>
           ))}
         </motion.div>

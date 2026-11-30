@@ -55,10 +55,11 @@ export default function Home() {
       </div>
 
       {/* Intro with name, then the photo gallery.
-          Fills exactly the first screen; the gallery is centred in the space under the name. */}
+          Fills exactly the first screen; the gallery is centred in the space under the name.
+          Sits above the top wave so the wave never covers the name. */}
       <section
         id="intro"
-        className="flex h-screen supports-[height:100svh]:h-svh min-h-[560px] flex-col pt-28 pb-4"
+        className="relative z-10 flex h-screen supports-[height:100svh]:h-svh min-h-[560px] flex-col pt-28 pb-4"
       >
         <motion.div
           className="container mx-auto flex min-h-0 flex-1 flex-col px-4"
@@ -83,11 +84,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* Each section lists its entries in the same 3 columns, so everything lines up */}
-      <Section id="skills">
-        <Skills />
-      </Section>
-
+      {/* Entries in each section sit in glass cards, side by side on wider screens */}
       <Section id="experience">
         <Experience />
       </Section>
@@ -98,6 +95,10 @@ export default function Home() {
 
       <Section id="languages">
         <Languages />
+      </Section>
+
+      <Section id="skills">
+        <Skills />
       </Section>
 
       {SHOW_PROJECTS && (

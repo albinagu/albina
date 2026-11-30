@@ -62,7 +62,7 @@ export default function CursorGlow() {
       transition={{ duration: 0.6 }}
     >
       {/* The glow itself; its strength is tuned per theme */}
-      <div className="h-full w-full rounded-full blur-2xl bg-[radial-gradient(circle,#a9876c_0%,rgba(169,135,108,0.55)_38%,transparent_68%)] dark:bg-[radial-gradient(circle,#2e1d13_0%,rgba(31,19,12,0.7)_38%,transparent_68%)] opacity-40 dark:opacity-100" />
+      <div className="h-full w-full rounded-full blur-2xl bg-[radial-gradient(circle,#a9876c_0%,rgba(169,135,108,0.55)_38%,transparent_68%)] dark:bg-[radial-gradient(circle,#4a3022_0%,rgba(58,38,26,0.7)_38%,transparent_68%)] opacity-55 dark:opacity-100" />
     </motion.div>
   )
 }

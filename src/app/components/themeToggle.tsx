@@ -36,22 +36,20 @@ export default function ThemeToggle() {
 
   // Don't render anything until mounted to prevent hydration mismatch
   if (!mounted) {
-    return <div className="w-[42px] h-[42px]"></div> // Placeholder with same size as the button
+    return <div className="w-10 h-10"></div> // Placeholder with same size as the button
   }
 
   return (
     <button
       onClick={toggleTheme}
-      className="cursor-pointer p-2.5 rounded-full bg-gradient-to-r from-coffee-100 to-coffee-200 dark:from-coffee-900/60 dark:to-coffee-800/60 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 border border-coffee-200/50 dark:border-coffee-700/30"
+      className="cursor-pointer grid place-items-center w-10 h-10 rounded-full bg-gradient-to-br from-coffee-400 to-coffee-700 text-white shadow-md shadow-coffee-900/20 dark:shadow-lg dark:shadow-black/40 ring-1 ring-white/10 transition-all duration-200 hover:brightness-110 active:scale-95"
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
     >
-      <div className="flex items-center justify-center">
-        {theme === "light" ? (
-          <BsMoonFill className="w-5 h-5 text-coffee-600 dark:text-coffee-300" />
-        ) : (
-          <BsSunFill className="w-5 h-5 text-coffee-400 dark:text-coffee-200" />
-        )}
-      </div>
+      {theme === "light" ? (
+        <BsMoonFill className="w-4 h-4" />
+      ) : (
+        <BsSunFill className="w-4 h-4" />
+      )}
     </button>
   )
 }

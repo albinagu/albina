@@ -22,7 +22,7 @@ const Section = ({
   id: string
   children: React.ReactNode
 }) => (
-  <section id={id} className="py-16 sm:py-20">
+  <section id={id} className="py-12 sm:py-20">
     <ScrollFadeIn className="container mx-auto px-4">{children}</ScrollFadeIn>
   </section>
 )

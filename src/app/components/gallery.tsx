@@ -26,6 +26,7 @@ const STEP = 360 / ring.length
 
 const AUTO_SPEED = 0.0072 // degrees per millisecond (~50s per turn)
 const DRAG_FACTOR = 0.35 // degrees per pixel dragged
+const DRAG_THRESHOLD = 6 // pixels to move before deciding between spinning and scrolling
 const FRICTION = 0.95 // how much a flick slows down per 60fps frame
 const FRAME_MS = 1000 / 60
 
@@ -51,6 +52,10 @@ export default function Gallery({
   const wheelRef = useRef<HTMLDivElement>(null)
   const inView = useInView(wheelRef)
   const dragging = useRef(false)
+  // Pressed but not yet sure if the user means to spin the wheel or scroll the page
+  const pending = useRef(false)
+  const startX = useRef(0)
+  const startY = useRef(0)
   const lastX = useRef(0)
   const lastT = useRef(0)
   const velocity = useRef(0)
@@ -78,7 +83,9 @@ export default function Gallery({
     }
   }, [fitToParent])
 
-  const radius = Math.round(card.w / 2 / Math.tan(Math.PI / ring.length)) + 24
+  // Space pushed between the cards; smaller on phones, where the cards are smaller too
+  const gap = card.w < 300 ? 12 : 24
+  const radius = Math.round(card.w / 2 / Math.tan(Math.PI / ring.length)) + gap
 
   useAnimationFrame((_, delta) => {
     // Nothing to animate while off-screen or while being dragged
@@ -101,14 +108,32 @@ export default function Gallery({
   const onPointerDown = (e: React.PointerEvent) => {
     // Only the main mouse button drags (right-click would open a menu and lose the release)
     if (e.pointerType === "mouse" && e.button !== 0) return
-    dragging.current = true
-    velocity.current = 0
+    // Don't grab yet: wait to see whether the finger moves sideways (spin) or up/down (scroll)
+    pending.current = true
+    startX.current = e.clientX
+    startY.current = e.clientY
     lastX.current = e.clientX
     lastT.current = e.timeStamp
-    e.currentTarget.setPointerCapture(e.pointerId)
   }
 
   const onPointerMove = (e: React.PointerEvent) => {
+    if (pending.current) {
+      const moveX = Math.abs(e.clientX - startX.current)
+      const moveY = Math.abs(e.clientY - startY.current)
+      if (moveX < DRAG_THRESHOLD && moveY < DRAG_THRESHOLD) return
+      pending.current = false
+      // Mostly up/down: the page is being scrolled, leave the wheel alone
+      if (moveY > moveX) return
+      dragging.current = true
+      velocity.current = 0
+      lastX.current = e.clientX
+      lastT.current = e.timeStamp
+      // Keep getting moves outside the wheel; skip quietly if the pointer is already gone
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId)
+      } catch {}
+      return
+    }
     if (!dragging.current) return
     const dx = e.clientX - lastX.current
     const dt = Math.max(e.timeStamp - lastT.current, 1)
@@ -118,7 +143,15 @@ export default function Gallery({
     lastT.current = e.timeStamp
   }
 
+  // The browser took over the touch (e.g. to scroll the page): stop without a flick
+  const onPointerCancel = () => {
+    pending.current = false
+    dragging.current = false
+    velocity.current = 0
+  }
+
   const onPointerUp = (e: React.PointerEvent) => {
+    pending.current = false
     if (!dragging.current) return
     dragging.current = false
     // No flick if the pointer was held still before letting go
@@ -159,7 +192,7 @@ export default function Gallery({
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
+        onPointerCancel={onPointerCancel}
         onLostPointerCapture={() => (dragging.current = false)}
       >
         <motion.div

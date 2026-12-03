@@ -15,10 +15,19 @@ import {
 } from "framer-motion"
 
 const photos = [
-  { src: photo3, alt: "Albina by a lake among mountains, with flowers in front" },
-  { src: photo2, alt: "A mountain seen from a car, phone reflected in the side mirror" },
+  {
+    src: photo3,
+    alt: "Albina by a lake among mountains, with flowers in front",
+  },
+  {
+    src: photo2,
+    alt: "A mountain seen from a car, phone reflected in the side mirror",
+  },
   { src: photo1, alt: "Bathing in a steaming hot spring between rocky cliffs" },
-  { src: photo4, alt: "A laptop, headphones, coffee and Júní notebooks on a desk" },
+  {
+    src: photo4,
+    alt: "A laptop, headphones, coffee and Júní notebooks on a desk",
+  },
 ]
 // Each photo appears twice so the wheel looks full
 const ring = [...photos, ...photos]
@@ -65,7 +74,11 @@ export default function Gallery({
     const parent = rootRef.current?.parentElement
     const update = () => {
       const base =
-        window.innerWidth < 640 ? { w: 250, h: 328 } : { w: 340, h: 440 }
+        window.innerWidth < 640
+          ? { w: 250, h: 328 }
+          : window.innerWidth < 1280
+            ? { w: 340, h: 440 }
+            : { w: 440, h: 570 } // larger photos on wide screens
       if (!fitToParent || !parent) return setCard(base)
       const available = parent.clientHeight - WHEEL_PADDING
       const h = Math.max(MIN_CARD_HEIGHT, Math.min(base.h, available))
@@ -168,10 +181,8 @@ export default function Gallery({
     >
       {showHeading && (
         <>
-          <h2 className="text-2xl sm:text-3xl text-coffee-300">
-            Gallery
-          </h2>
-          <p className="text-sm sm:text-base text-gray-400 mb-5">
+          <h2 className="text-2xl sm:text-3xl text-coffee-300">Gallery</h2>
+          <p className="text-sm sm:text-base text-stone-400 mb-5">
             Just for fun
           </p>
         </>
@@ -225,7 +236,7 @@ export default function Gallery({
                   fill
                   priority
                   placeholder="blur"
-                  sizes="(max-width: 640px) 250px, 340px"
+                  sizes="(max-width: 640px) 250px, (max-width: 1280px) 340px, 440px"
                   draggable={false}
                   className="object-cover object-center pointer-events-none"
                   alt={photo.alt}

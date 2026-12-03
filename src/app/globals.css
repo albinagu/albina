@@ -10,7 +10,7 @@ body {
 }
 
 /* Espresso / coffee accent colour */
-@theme {
+@theme static {
   --color-coffee-50: #f6f1ec;
   --color-coffee-100: #ebe0d6;
   --color-coffee-200: #d6c0ad;
@@ -22,12 +22,20 @@ body {
   --color-coffee-800: #3f291b;
   --color-coffee-900: #2e1d13;
   --color-coffee-950: #1f130c;
+
+  /* Glows */
+  --color-glow: #e8c38a; /* warm caramel-cream light: skill bulbs, active language card */
+  --color-cursor-glow: #4a3022; /* dark espresso haze that follows the mouse */
 }
 
 /* Skills row: slides the doubled list left by half its width, so it loops seamlessly */
 @keyframes skills-marquee {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 .skills-marquee {
   animation: skills-marquee 80s linear infinite;
@@ -41,61 +49,93 @@ body {
 }
 /* People who ask for less motion get a still row they can swipe instead */
 @media (prefers-reduced-motion: reduce) {
-  .skills-marquee { animation: none; }
+  .skills-marquee {
+    animation: none;
+  }
 }
 
 @layer components {
-/* Liquid glass card in cool coffee tones: mocha-tinted glass fading to dark roast, blurred,
+  /* Liquid glass card in cool coffee tones: mocha-tinted glass fading to dark roast, blurred,
    with a creamy rim and a warm light reflection */
-.glass-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 1rem;
-  background: linear-gradient(135deg, rgb(168 146 128 / 0.1), rgb(74 60 50 / 0.1) 55%, rgb(40 32 27 / 0.22));
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  box-shadow:
-    inset 0 1px 1px rgb(228 222 216 / 0.06),
-    inset 0 -1px 1px rgb(168 146 128 / 0.06),
-    0 12px 32px -12px rgb(26 21 18 / 0.85);
-}
-/* Rim of light that is brightest at the top-left and fades around the edge */
-.glass-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgb(228 222 216 / 0.14), rgb(168 146 128 / 0.04) 45%, rgb(168 146 128 / 0) 65%, rgb(168 146 128 / 0.06));
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  pointer-events: none;
-}
-/* Soft reflection, like light catching curved glass */
-.glass-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(120% 80% at 0% 0%, rgb(228 222 216 / 0.04), transparent 55%);
-  pointer-events: none;
-}
+  .glass-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: linear-gradient(
+      135deg,
+      rgb(168 146 128 / 0.1),
+      rgb(74 60 50 / 0.1) 55%,
+      rgb(40 32 27 / 0.22)
+    );
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    box-shadow:
+      inset 0 1px 1px rgb(228 222 216 / 0.06),
+      inset 0 -1px 1px rgb(168 146 128 / 0.06),
+      0 12px 32px -12px rgb(26 21 18 / 0.85);
+  }
+  /* Rim of light that is brightest at the top-left and fades around the edge */
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgb(228 222 216 / 0.14),
+      rgb(168 146 128 / 0.04) 45%,
+      rgb(168 146 128 / 0) 65%,
+      rgb(168 146 128 / 0.06)
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+  /* Soft reflection, like light catching curved glass */
+  .glass-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      120% 80% at 0% 0%,
+      rgb(228 222 216 / 0.04),
+      transparent 55%
+    );
+    pointer-events: none;
+  }
 
-/* Lighter glass for 3D-rotated cards (the spinning wheel). Blur, the masked rim and the
+  /* Lighter glass for 3D-rotated cards (the spinning wheel). Blur, the masked rim and the
    reflection layer are costly to redraw every frame and cause flicker, so this uses a plain
    thin mocha border instead. Back sides stay visible, as the wheel shows them on purpose. */
-.glass-card--flat {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  border: 1px solid rgb(168 146 128 / 0.18);
-  /* No outer shadow: it reaches past the card edge into the next card in the ring, the browser
+  .glass-card--flat {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 1px solid rgb(168 146 128 / 0.18);
+    /* No outer shadow: it reaches past the card edge into the next card in the ring, the browser
      cannot tell which is in front, and the edges flicker. Inner highlights stay. */
-  box-shadow:
-    inset 0 1px 1px rgb(228 222 216 / 0.06),
-    inset 0 -1px 1px rgb(168 146 128 / 0.06);
+    box-shadow:
+      inset 0 1px 1px rgb(228 222 216 / 0.06),
+      inset 0 -1px 1px rgb(168 146 128 / 0.06);
+  }
+  .glass-card--flat::before,
+  .glass-card--flat::after {
+    content: none;
+  }
 }
-.glass-card--flat::before,
-.glass-card--flat::after {
-  content: none;
+
+/* Scale the whole page up on larger screens: text, spacing and cards all use rem,
+   so they grow together and keep their proportions */
+@media (min-width: 1280px) {
+  html {
+    font-size: 112.5%;
+  }
 }
+@media (min-width: 1536px) {
+  html {
+    font-size: 125%;
+  }
 }

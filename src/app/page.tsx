@@ -23,7 +23,9 @@ const Section = ({
   children: React.ReactNode
 }) => (
   <section id={id} className="py-12 sm:py-20">
-    <ScrollFadeIn className="container mx-auto px-4">{children}</ScrollFadeIn>
+    <ScrollFadeIn className="mx-auto w-full lg:w-2/3 px-4">
+      {children}
+    </ScrollFadeIn>
   </section>
 )
 
@@ -44,7 +46,7 @@ export default function Home() {
         id="intro"
         className="relative z-10 flex h-screen supports-[height:100svh]:h-svh min-h-[560px] flex-col pt-28 pb-4"
       >
-        <IntroFadeIn className="container mx-auto flex min-h-0 flex-1 flex-col px-4">
+        <IntroFadeIn className="mx-auto w-full lg:w-2/3 flex min-h-0 flex-1 flex-col px-4">
           <NameAndTitle />
           {/* Introduction text hidden for now. To bring it back, import
               AboutMe from "./components/aboutMe" and render <AboutMe /> here. */}

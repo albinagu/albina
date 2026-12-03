@@ -17,10 +17,9 @@ const jobs = [
   },
 ]
 
-const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-
-function formatMonth([year, month]: number[]) {
-  return `${monthNames[month - 1]} ${year}`
+// Only the year is shown; the month is still used to work out the duration
+function formatYear([year]: number[]) {
+  return `${year}`
 }
 
 // Counts both the first and last month, the way LinkedIn does (e.g. "7 yrs 10 mos")
@@ -43,16 +42,15 @@ export default function Experience() {
 
   return (
     <section>
-      <h2 className="text-2xl sm:text-3xl text-coffee-300 mb-4">
-        Experience
-      </h2>
+      <h2 className="text-2xl sm:text-3xl text-coffee-300 mb-4">Experience</h2>
       <div className="grid gap-4 sm:grid-cols-2 text-lg sm:text-xl">
         {jobs.map((job) => (
           <div key={job.company} className="glass-card p-5">
             <h3>{job.title}</h3>
-            <p>{job.company}</p>
-            <p className="mt-2 text-sm sm:text-base text-gray-400">
-              {formatMonth(job.start)} – {job.end ? formatMonth(job.end) : "Present"}
+            <p className="text-stone-300">{job.company}</p>
+            <p className="mt-2 text-sm sm:text-base text-stone-400">
+              {formatYear(job.start)} –{" "}
+              {job.end ? formatYear(job.end) : "Present"}
               {(job.end || now) && (
                 <>
                   <span className="mx-1.5">·</span>

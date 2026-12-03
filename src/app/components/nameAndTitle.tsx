@@ -10,7 +10,7 @@ export default function NameAndTitle() {
       <p className="text-2xl sm:text-3xl mb-1 text-coffee-300">Web Developer</p>
       <div className="flex items-center">
         <HiOutlineMapPin className="text-coffee-200" />
-        <p className="text-sm sm:text-base pl-1 text-gray-400">
+        <p className="text-sm sm:text-base pl-1 text-stone-400">
           Reykjavík, Iceland
         </p>
       </div>

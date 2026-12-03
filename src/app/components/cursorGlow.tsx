@@ -64,7 +64,7 @@ export default function CursorGlow() {
       transition={{ duration: 0.6 }}
     >
       {/* The glow itself */}
-      <div className="h-full w-full rounded-full blur-2xl bg-[radial-gradient(circle,#4a3022_0%,rgba(58,38,26,0.7)_38%,transparent_68%)]" />
+      <div className="h-full w-full rounded-full blur-2xl bg-[radial-gradient(circle,var(--color-cursor-glow)_0%,color-mix(in_srgb,var(--color-cursor-glow)_70%,transparent)_38%,transparent_68%)]" />
     </motion.div>
   )
 }

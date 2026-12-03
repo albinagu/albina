@@ -22,7 +22,6 @@ export default function Decoration() {
             animate={{
               x1: ["0%", "30%", "0%"],
               x2: ["100%", "150%", "100%"],
-              stopColor: ["#2E1D13", "#B8906F"],
             }}
             transition={{
               duration: 8,
@@ -32,11 +31,11 @@ export default function Decoration() {
           >
             <stop
               offset="0%"
-              style={{ stopColor: "#2E1D13", stopOpacity: 0 }}
+              style={{ stopColor: "var(--color-coffee-900)", stopOpacity: 0 }}
             />
             <stop
               offset="90%"
-              style={{ stopColor: "#B8906F", stopOpacity: 1 }}
+              style={{ stopColor: "var(--color-coffee-300)", stopOpacity: 1 }}
             />
           </motion.linearGradient>
         </defs>

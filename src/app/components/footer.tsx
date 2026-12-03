@@ -23,7 +23,7 @@ export default function Footer() {
 
   return (
     <footer className="pt-10 pb-12 mt-16 sm:mt-24">
-      <div className="container mx-auto px-4 flex justify-center items-center gap-6">
+      <div className="mx-auto w-full lg:w-2/3 px-4 flex justify-center items-center gap-6">
         {icons.map(({ icon, url, label }) => (
           <Link
             key={url}

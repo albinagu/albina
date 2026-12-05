@@ -4,7 +4,7 @@ export default function NameAndTitle() {
   return (
     <section>
       {/* Space Grotesk's heaviest weight is bold (700) */}
-      <h1 className="text-5xl min-[360px]:text-6xl lg:text-7xl font-bold mb-5">
+      <h1 className="text-[min(16vw,4.5rem)] lg:text-[5.75rem] leading-[1.05] font-bold mb-5">
         Albina Guseynova
       </h1>
       <p className="text-2xl sm:text-3xl mb-1 text-coffee-300">Web Developer</p>

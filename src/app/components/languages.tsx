@@ -65,8 +65,8 @@ export default function Languages() {
       </ul>
 
       <div aria-hidden>
-        {/* The greeting types itself out above the cards, centred */}
-        <p className="mb-12 text-center text-4xl sm:text-6xl min-h-[1.2em]">
+        {/* The greeting types itself out above the cards, lined up with the heading */}
+        <p className="mb-6 sm:mb-8 text-4xl sm:text-6xl min-h-[1.2em]">
           {/* Warm cream-to-latte gradient, echoing the wave at the top */}
           <span className="bg-gradient-to-r from-coffee-50 to-coffee-200 bg-clip-text text-transparent">
             {reduceMotion ? word : typed}
@@ -77,7 +77,11 @@ export default function Languages() {
         {/* The same cards as before; the one being greeted in is highlighted */}
         <div className="grid gap-4 sm:grid-cols-3 text-lg sm:text-xl">
           {languages.map(({ name, level }, i) => (
-            <div key={name} className="relative">
+            <div
+              key={name}
+              // On phones only the language being greeted shows, fading in as it changes
+              className={`relative ${i === index ? "max-sm:animate-[lang-fade_0.5s_ease-out]" : "max-sm:hidden"}`}
+            >
               {/* Each card's warm glow fades in and out in place (fading opacity is
                   smoother than animating the shadow). It sits outside the card
                   because the card clips anything inside its edges. */}
@@ -92,7 +96,7 @@ export default function Languages() {
                 tabIndex={-1}
                 onClick={() => jumpTo(i)}
                 className={`glass-card relative h-full w-full p-5 cursor-pointer text-left transition-[color,opacity] duration-1000 ease-in-out ${
-                  i === index ? "text-white" : "opacity-50 hover:opacity-80"
+                  i === index ? "text-white" : "opacity-75 hover:opacity-90"
                 }`}
               >
                 <span className="relative">

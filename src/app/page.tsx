@@ -5,10 +5,17 @@ import NameAndTitle from "./components/nameAndTitle"
 import Footer from "./components/footer"
 import Decoration from "./components/decoration"
 import Languages from "./components/languages"
-import Projects from "./components/projects"
 import { IntroFadeIn, ScrollFadeIn } from "./components/fadeIn"
 import Gallery from "./components/gallery"
+import BackgroundWord from "./components/backgroundWord"
 import CursorGlow from "./components/cursorGlow"
+import dynamic from "next/dynamic"
+
+// Loaded only when shown, so the hidden section isn't sent to visitors
+const Projects = dynamic(() => import("./components/projects"))
+
+// Rebuild the page once a day so the job durations in Experience stay current
+export const revalidate = 86400
 
 // The Projects section is hidden for now. Set to true to show it again.
 const SHOW_PROJECTS = false
@@ -22,7 +29,9 @@ const Section = ({
   id: string
   children: React.ReactNode
 }) => (
-  <section id={id} className="py-12 sm:py-20">
+  <section id={id} className="relative isolate py-24 sm:py-40">
+    {/* Big faint section name sliding behind the content */}
+    <BackgroundWord word={id} />
     <ScrollFadeIn className="mx-auto w-full lg:w-2/3 px-4">
       {children}
     </ScrollFadeIn>

@@ -1,7 +1,3 @@
-"use client"
-
-import { useEffect, useState } from "react"
-
 const jobs = [
   {
     title: "Web Developer",
@@ -35,10 +31,8 @@ function duration(start: number[], end: number[] | null, now: Date) {
 }
 
 export default function Experience() {
-  // Today's date is only known in the browser; until then the current job shows no length,
-  // so the page built ahead of time matches what the browser first draws
-  const [now, setNow] = useState<Date | null>(null)
-  useEffect(() => setNow(new Date()), [])
+  // Worked out on the server; the page is rebuilt daily (see revalidate in page.tsx)
+  const now = new Date()
 
   return (
     <section>
@@ -51,14 +45,10 @@ export default function Experience() {
             <p className="mt-2 text-sm sm:text-base text-stone-400">
               {formatYear(job.start)} –{" "}
               {job.end ? formatYear(job.end) : "Present"}
-              {(job.end || now) && (
-                <>
-                  <span className="mx-1.5">·</span>
-                  <span className="text-coffee-300">
-                    {duration(job.start, job.end, now ?? new Date())}
-                  </span>
-                </>
-              )}
+              <span className="mx-1.5">·</span>
+              <span className="text-coffee-300">
+                {duration(job.start, job.end, now)}
+              </span>
             </p>
           </div>
         ))}

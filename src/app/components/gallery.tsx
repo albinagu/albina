@@ -237,6 +237,7 @@ export default function Gallery({
                 <Image
                   src={photo.src}
                   fill
+                  // All load right away: a photo loading mid-spin would flash from blurry to sharp
                   priority
                   placeholder="blur"
                   sizes="(max-width: 640px) 250px, (max-width: 1280px) 340px, 440px"

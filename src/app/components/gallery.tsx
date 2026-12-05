@@ -204,7 +204,10 @@ export default function Gallery({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
-        onLostPointerCapture={() => (dragging.current = false)}
+        // Only when the wheel itself loses capture (a photo handing its touch capture over bubbles here too)
+        onLostPointerCapture={(e) => {
+          if (e.target === e.currentTarget) dragging.current = false
+        }}
       >
         <motion.div
           className="relative mx-auto"

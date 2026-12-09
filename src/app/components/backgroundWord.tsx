@@ -1,10 +1,15 @@
 "use client"
 
 import { useRef } from "react"
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion"
 
 // A huge, faint word behind a section that slides sideways as the section
-// scrolls past (right to left on the way down)
+// scrolls past (right to left on the way down).
 export default function BackgroundWord({ word }: { word: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
@@ -22,7 +27,7 @@ export default function BackgroundWord({ word }: { word: string }) {
       className="pointer-events-none select-none absolute inset-0 -z-10 overflow-hidden"
     >
       <motion.span
-        className="absolute top-4 sm:top-8 left-0 whitespace-nowrap font-bold uppercase leading-none tracking-tight text-[22vw] sm:text-[16vw] text-coffee-200/[0.05]"
+        className="absolute top-4 sm:top-8 left-0 whitespace-nowrap font-bold uppercase leading-none tracking-tight text-[22vw] sm:text-[16vw] text-coffee-200/[0.1] sm:text-coffee-200/[0.05]"
         style={reduceMotion ? undefined : { x, willChange: "transform" }}
       >
         {word}

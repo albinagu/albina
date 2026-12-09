@@ -129,6 +129,32 @@ body {
   }
 }
 
+/* Sections reveal in steps as they scroll into view (see ScrollFadeIn): each section is a
+   heading followed by its content, so the heading rises in first and the content follows */
+.reveal > * > * {
+  opacity: 0;
+  translate: 0 2.5rem;
+  transition:
+    opacity 0.9s ease-out,
+    translate 0.9s ease-out;
+}
+.reveal > * > :nth-child(2) {
+  transition-delay: 0.35s;
+}
+.reveal > * > :nth-child(n + 3) {
+  transition-delay: 0.6s;
+}
+.reveal[data-shown] > * > * {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal > * > * {
+    translate: none;
+    transition: opacity 0.6s ease-out;
+  }
+}
+
 /* Scale the whole page up on larger screens: text, spacing and cards all use rem,
    so they grow together and keep their proportions */
 @media (min-width: 1280px) {

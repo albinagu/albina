@@ -1,6 +1,7 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { useRef } from "react"
+import { motion, useInView } from "framer-motion"
 
 // Client-side fade-ins, so the page itself can stay a server component
 // and its text is sent as plain HTML instead of JavaScript.
@@ -25,7 +26,8 @@ export function IntroFadeIn({
   )
 }
 
-// Sections below the intro rise and fade in the first time they scroll into view
+// Sections below the intro appear in steps the first time they scroll into view:
+// the heading rises in first, then the cards under it (styles in globals.css, ".reveal")
 export function ScrollFadeIn({
   className,
   children,
@@ -33,15 +35,15 @@ export function ScrollFadeIn({
   className?: string
   children: React.ReactNode
 }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const shown = useInView(ref, { once: true, amount: 0.15 })
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      viewport={{ once: true, amount: 0.3 }}
+    <div
+      ref={ref}
+      className={`reveal ${className ?? ""}`}
+      data-shown={shown || undefined}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }

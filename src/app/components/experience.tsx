@@ -36,7 +36,11 @@ export default function Experience() {
 
   return (
     <section>
-      <h2 className="text-2xl sm:text-3xl text-coffee-300 mb-4">Experience</h2>
+      <h2 className="flex items-center gap-3 text-[1.75rem] sm:text-3xl font-medium text-coffee-300 mb-5 sm:mb-4">
+        {/* Short coffee line in front, so the heading is easy to spot */}
+        <span aria-hidden className="h-px w-6 sm:w-8 bg-coffee-300/60" />
+        Experience
+      </h2>
       <div className="grid gap-4 sm:grid-cols-2 text-lg sm:text-xl">
         {jobs.map((job) => (
           <div key={job.company} className="glass-card p-5">

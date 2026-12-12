@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Albina Guseynova | Web Developer",
   description:
     "Albina Guseynova, a web developer in Reykjavík, Iceland. Experience, education, skills and a few photos.",
-  metadataBase: new URL("https://albeans.netlify.app"),
+  metadataBase: new URL("https://albinagu.netlify.app"),
   openGraph: {
     type: "website",
     locale: "en_US",

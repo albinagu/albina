@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+  <!-- Netlify reads this file when the site is built, to learn about the contact form.
+       The real form is in src/app/components/contact.tsx and posts here. Keep the
+       form name and field names the same in both places. -->
+  <body>
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>

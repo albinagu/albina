@@ -2,6 +2,7 @@ import Experience from "./components/experience"
 import Education from "./components/education"
 import Skills from "./components/skills"
 import NameAndTitle from "./components/nameAndTitle"
+import Contact from "./components/contact"
 import Footer from "./components/footer"
 import Decoration from "./components/decoration"
 import Languages from "./components/languages"
@@ -91,6 +92,11 @@ export default function Home() {
           <Projects />
         </Section>
       )}
+
+      {/* A message box so visitors can write to me */}
+      <Section id="contact">
+        <Contact />
+      </Section>
 
       <Footer />
     </div>

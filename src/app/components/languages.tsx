@@ -12,10 +12,11 @@ const languages = [
 const TYPE_MS = 120 // per letter typed
 const DELETE_MS = 60 // per letter deleted
 const HOLD_MS = 2800 // how long a full greeting stays
-const PAUSE_MS = 350 // pause before typing the next one
+const PAUSE_MS = 900 // typing dots show for this long before the next greeting
 
-// A greeting types itself out in each language in turn. The language names
-// underneath follow along, and clicking one jumps straight to its greeting.
+// Styled like the "Say hi" chat: a greeting types itself out in one of Albina's glass chat
+// bubbles, in each language in turn, with the same bouncing typing dots between words.
+// A small caption under the bubble names the language and level.
 export default function Languages() {
   const reduceMotion = useReducedMotion()
   const [index, setIndex] = useState(0)
@@ -45,11 +46,8 @@ export default function Languages() {
     return () => clearTimeout(timer)
   }, [typed, deleting, word, reduceMotion])
 
-  const jumpTo = (i: number) => {
-    setIndex(i)
-    setTyped("")
-    setDeleting(false)
-  }
+  const current = languages[index]
+  const shown = reduceMotion ? word : typed
 
   return (
     <section>
@@ -68,51 +66,31 @@ export default function Languages() {
         ))}
       </ul>
 
-      <div aria-hidden>
-        {/* The greeting types itself out above the cards, lined up with the heading */}
-        <p className="mb-6 sm:mb-8 text-4xl sm:text-6xl min-h-[1.2em]">
-          {/* Warm cream-to-latte gradient, echoing the wave at the top */}
-          <span className="bg-gradient-to-r from-coffee-50 to-coffee-200 bg-clip-text text-transparent">
-            {reduceMotion ? word : typed}
-          </span>
-          <span className="ml-1 inline-block w-[3px] h-[0.85em] align-[-0.08em] bg-coffee-300 animate-pulse motion-reduce:hidden" />
-        </p>
-
-        {/* The same cards as before; the one being greeted in is highlighted */}
-        <div className="grid gap-4 sm:grid-cols-3 text-lg sm:text-xl">
-          {languages.map(({ name, level }, i) => (
-            <div
-              key={name}
-              // On phones only the language being greeted shows, fading in as it changes
-              className={`relative ${i === index ? "max-sm:animate-[lang-fade_0.5s_ease-out]" : "max-sm:hidden"}`}
-            >
-              {/* Each card's warm glow fades in and out in place (fading opacity is
-                  smoother than animating the shadow). It sits outside the card
-                  because the card clips anything inside its edges. */}
-              <div
-                aria-hidden
-                className={`pointer-events-none absolute inset-0 rounded-2xl shadow-[0_0_30px_color-mix(in_srgb,var(--color-glow)_24%,transparent)] transition-opacity duration-1000 ease-in-out ${
-                  i === index ? "opacity-100" : "opacity-0"
-                }`}
-              />
-              <button
-                type="button"
-                tabIndex={-1}
-                onClick={() => jumpTo(i)}
-                className={`glass-card relative h-full w-full p-5 cursor-pointer text-left transition-[color,opacity] duration-1000 ease-in-out ${
-                  i === index ? "text-white" : "opacity-75 hover:opacity-90"
-                }`}
-              >
-                <span className="relative">
-                  {name}
-                  <span className="block text-sm sm:text-base text-stone-400">
-                    {level}
-                  </span>
-                </span>
-              </button>
-            </div>
-          ))}
+      <div aria-hidden className="flex flex-col items-start">
+        {/* The greeting, in a chat bubble like Albina's replies in "Say hi" */}
+        <div className="glass-card rounded-2xl rounded-bl-md px-5 py-3.5 sm:px-6 sm:py-4 min-h-[3.75rem] sm:min-h-[4.25rem] flex items-center">
+          {shown ? (
+            <p className="text-lg sm:text-xl text-coffee-100">
+              {shown}
+              <span className="ml-0.5 inline-block w-0.5 h-[1em] align-[-0.08em] bg-coffee-300 animate-pulse motion-reduce:hidden" />
+            </p>
+          ) : (
+            // Between greetings: the same typing dots as the chat
+            <span className="flex items-center gap-1.5">
+              {[0, 150, 300].map((delay) => (
+                <span
+                  key={delay}
+                  className="h-2.5 w-2.5 rounded-full bg-coffee-200/80 animate-bounce"
+                  style={{ animationDelay: `${delay}ms` }}
+                />
+              ))}
+            </span>
+          )}
         </div>
+        {/* Small caption under the bubble, like a chat's sender line */}
+        <p className="mt-2 pl-2 text-sm sm:text-base text-stone-400">
+          {current.name} · {current.level}
+        </p>
       </div>
     </section>
   )

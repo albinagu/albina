@@ -39,7 +39,7 @@ export default function Contact() {
       })
       if (!res.ok) throw new Error(`Status ${res.status}`)
       setMessage("")
-      // Shrink the box back to its starting size
+      // Shrink the box back to its starting size (one line on phones, two on wider screens)
       if (boxRef.current) boxRef.current.style.height = ""
       setStatus("idle")
       setBubbles((b) => [...b, { id: Date.now(), from: "visitor", text }])
@@ -116,13 +116,13 @@ export default function Contact() {
             Your message
           </label>
           {/* Glass box like the cards; its edge glows warm while someone is typing */}
-          <div className="glass-card flex items-end gap-2 rounded-3xl p-3 pl-6 transition-shadow duration-500 focus-within:shadow-[0_0_24px_color-mix(in_srgb,var(--color-glow)_30%,transparent)]">
+          <div className="glass-card flex items-end gap-2 rounded-[1.75rem] p-2 pl-5 sm:rounded-3xl sm:p-3 sm:pl-6 transition-shadow duration-500 focus-within:shadow-[0_0_24px_color-mix(in_srgb,var(--color-glow)_30%,transparent)]">
             <textarea
               ref={boxRef}
               id="contact-message"
               name="message"
               required
-              rows={2}
+              rows={1}
               value={message}
               onChange={(e) => {
                 setMessage(e.target.value)
@@ -139,13 +139,13 @@ export default function Contact() {
                 }
               }}
               placeholder="Write me a message…"
-              className="block flex-1 resize-none self-center bg-transparent py-3 text-lg sm:text-xl text-coffee-100 placeholder:text-stone-500 outline-none"
+              className="block flex-1 resize-none self-center bg-transparent py-2.5 sm:py-3 sm:min-h-[5.25rem] text-base sm:text-xl text-coffee-100 placeholder:text-stone-500 outline-none"
             />
             <button
               type="submit"
               aria-label="Send message"
               disabled={status === "sending" || (!message.trim() && !justSent)}
-              className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-coffee-300 text-black transition-[filter,scale,opacity] duration-200 hover:brightness-110 hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:brightness-100 disabled:hover:scale-100 cursor-pointer disabled:cursor-default"
+              className="grid h-11 w-11 sm:h-12 sm:w-12 shrink-0 place-items-center rounded-full bg-coffee-300 text-black transition-[filter,scale,opacity] duration-200 hover:brightness-110 hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:brightness-100 disabled:hover:scale-100 cursor-pointer disabled:cursor-default"
             >
               {justSent ? (
                 <HiCheck className="h-6 w-6" />
@@ -159,7 +159,7 @@ export default function Contact() {
 
           <p
             role="status"
-            className="mt-2 pl-6 text-sm text-stone-400 min-h-[1.25rem]"
+            className="mt-2 pl-5 sm:pl-6 text-sm text-stone-400 min-h-[1.25rem]"
           >
             {status === "error" &&
               "Something went wrong. Please try again in a moment."}

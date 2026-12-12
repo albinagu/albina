@@ -5,6 +5,8 @@ import photo1 from "../assets/personal/photo1.jpeg"
 import photo2 from "../assets/personal/photo2.jpeg"
 import photo3 from "../assets/personal/photo3.jpeg"
 import photo4 from "../assets/personal/photo4.jpeg"
+import photo5 from "../assets/personal/photo5.jpeg"
+import photo6 from "../assets/personal/photo6.jpeg"
 import { useEffect, useRef, useState } from "react"
 import {
   motion,
@@ -27,6 +29,14 @@ const photos = [
   {
     src: photo4,
     alt: "A laptop, headphones, coffee and Júní notebooks on a desk",
+  },
+  {
+    src: photo5,
+    alt: "A meeting room seen through glass doors at night, a glowing bulb above and a screen reading “Stafrænar lausnir morgundagsins”",
+  },
+  {
+    src: photo6,
+    alt: "A grassy mountain and a fence seen through a car window on a sunny day",
   },
 ]
 // Each photo appears twice so the wheel looks full

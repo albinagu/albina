@@ -63,7 +63,7 @@ export default function Home() {
 
           <div
             id="gallery"
-            className="mt-8 flex min-h-0 flex-1 flex-col justify-center"
+            className="mt-6 sm:mt-8 flex min-h-0 flex-1 flex-col justify-start sm:justify-center"
           >
             <Gallery showHeading={false} fitToParent />
           </div>

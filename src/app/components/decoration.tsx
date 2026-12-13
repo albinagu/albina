@@ -4,10 +4,11 @@ import { motion } from "framer-motion"
 
 export default function Decoration() {
   return (
+    // Kept low and half see-through, so it reads as a warm glow rather than a shape.
     // On phones the wave is drawn 1.5× as wide and clipped, so fewer, wider curves show
-    <div className="absolute top-0 left-0 w-full overflow-hidden pointer-events-none">
+    <div className="absolute top-0 left-0 w-full overflow-hidden pointer-events-none opacity-50">
       <motion.svg
-        className="block -ml-[50%] sm:ml-0 w-[150%] max-w-none h-[220px] sm:w-full sm:h-[max(210px,15.5vw)]"
+        className="block -ml-[50%] sm:ml-0 w-[150%] max-w-none h-[150px] sm:w-full sm:h-[max(150px,11vw)]"
         viewBox="0 0 1440 100"
         preserveAspectRatio="none"
       >

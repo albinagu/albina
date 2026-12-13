@@ -7,7 +7,7 @@ function Skill({ name, hidden }: { name: string; hidden?: boolean }) {
   return (
     <li aria-hidden={hidden} className="group shrink-0 pr-8 text-lg sm:text-xl">
       <div className="flex items-center whitespace-nowrap transition-colors duration-300 group-hover:text-coffee-200">
-        <FaRegLightbulb className="mr-1.5 shrink-0 text-sm transition-[color,scale,filter] duration-300 group-hover:scale-125 text-coffee-200 group-hover:text-coffee-100 group-hover:drop-shadow-[0_0_5px_color-mix(in_srgb,var(--color-glow)_90%,transparent)]" />
+        <FaRegLightbulb className="mr-1.5 shrink-0 text-sm transition-[color,scale,filter] duration-300 group-hover:scale-125 text-accent group-hover:drop-shadow-[0_0_5px_color-mix(in_srgb,var(--color-accent)_90%,transparent)]" />
         {name}
       </div>
     </li>
@@ -17,9 +17,9 @@ function Skill({ name, hidden }: { name: string; hidden?: boolean }) {
 export default function Skills() {
   return (
     <section>
-      <h2 className="flex items-center gap-3 text-[1.75rem] sm:text-3xl font-medium text-coffee-300 mb-5 sm:mb-4">
-        {/* Short coffee line in front, so the heading is easy to spot */}
-        <span aria-hidden className="h-px w-6 sm:w-8 bg-coffee-300/60" />
+      <h2 className="flex items-center gap-3 text-[1.75rem] sm:text-3xl font-medium text-heading mb-5 sm:mb-4">
+        {/* Short pink line in front, so the heading is easy to spot */}
+        <span aria-hidden className="h-px w-6 sm:w-8 bg-accent" />
         Skills
       </h2>
       {/* One row that keeps sliding left and pauses on hover.

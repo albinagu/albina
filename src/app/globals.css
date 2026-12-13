@@ -9,7 +9,7 @@ body {
   font-family: var(--font-grotesk-sans), Arial, sans-serif;
 }
 
-/* Espresso / coffee accent colour */
+/* Espresso / coffee main colour */
 @theme static {
   --color-coffee-50: #f6f1ec;
   --color-coffee-100: #ebe0d6;
@@ -23,8 +23,17 @@ body {
   --color-coffee-900: #2e1d13;
   --color-coffee-950: #1f130c;
 
+  /* Your name and the section headings: a warm cream */
+  --color-heading: #f3e6d8;
+
+  /* Page background: near-black with a hint of the darkest coffee */
+  --color-page: color-mix(in srgb, var(--color-coffee-950) 45%, #000);
+
   /* Glows */
-  --color-glow: #e8c38a; /* warm caramel-cream light: skill bulbs, active language card */
+  --color-glow: #e8c38a; /* warm caramel-cream light: the chat box while typing */
+  /* Soft pink accent, used only on small details: heading lines, icons, links, the
+     send button, the typing cursor and the big faint words behind sections */
+  --color-accent: #f29bbd;
   --color-cursor-glow: #4a3022; /* dark espresso haze that follows the mouse */
 }
 

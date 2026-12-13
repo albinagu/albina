@@ -79,13 +79,15 @@ export default function Gallery({
   const lastT = useRef(0)
   const velocity = useRef(0)
 
-  // Smaller cards on phones; with fitToParent, also shrink them to fit the available height
+  // Cards sized to the screen; with fitToParent, also shrink them to fit the available height
   useEffect(() => {
     const parent = rootRef.current?.parentElement
     const update = () => {
+      // On phones the cards take most of the screen width (up to 320px)
+      const phoneW = Math.min(320, Math.round(window.innerWidth * 0.8))
       const base =
         window.innerWidth < 640
-          ? { w: 250, h: 328 }
+          ? { w: phoneW, h: Math.round((phoneW * 328) / 250) }
           : window.innerWidth < 1280
             ? { w: 340, h: 440 }
             : { w: 440, h: 570 } // larger photos on wide screens
@@ -191,7 +193,7 @@ export default function Gallery({
     >
       {showHeading && (
         <>
-          <h2 className="text-2xl sm:text-3xl text-coffee-300">Gallery</h2>
+          <h2 className="text-2xl sm:text-3xl text-heading">Gallery</h2>
           <p className="text-sm sm:text-base text-stone-400 mb-5">
             Just for fun
           </p>
@@ -250,7 +252,7 @@ export default function Gallery({
                   // All load right away: a photo loading mid-spin would flash from blurry to sharp
                   priority
                   placeholder="blur"
-                  sizes="(max-width: 640px) 250px, (max-width: 1280px) 340px, 440px"
+                  sizes="(max-width: 640px) 320px, (max-width: 1280px) 340px, 440px"
                   draggable={false}
                   className="object-cover object-center pointer-events-none"
                   alt={photo.alt}

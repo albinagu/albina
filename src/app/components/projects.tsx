@@ -90,7 +90,7 @@ export default function Projects() {
         style={{ cursor: "pointer" }}
         whileHover={{ y: -5, transition: { duration: 0.1 } }}
       >
-        <div className="text-4xl text-coffee-300 font-semibold mb-5">
+        <div className="text-4xl text-heading font-semibold mb-5">
           {index + 1}
         </div>
 
@@ -118,7 +118,7 @@ export default function Projects() {
         >
           <motion.div
             ref={modalRef}
-            className="bg-black border-stone-400/50 backdrop-blur-lg rounded-xl max-w-3xl w-[95%] sm:w-full max-h-[85vh] mt-4 sm:mt-0 overflow-y-auto shadow-xl border"
+            className="bg-page border-stone-400/50 backdrop-blur-lg rounded-xl max-w-3xl w-[95%] sm:w-full max-h-[85vh] mt-4 sm:mt-0 overflow-y-auto shadow-xl border"
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
@@ -191,7 +191,7 @@ export default function Projects() {
                     {project.technologies.map((tech, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1.5 text-sm bg-coffee-900/40 backdrop-blur-sm text-coffee-300 rounded-full border border-coffee-800/30"
+                        className="px-3 py-1.5 text-sm bg-coffee-900/40 backdrop-blur-sm text-heading rounded-full border border-coffee-800/30"
                       >
                         {tech}
                       </span>
@@ -212,9 +212,7 @@ export default function Projects() {
       {selectedProject !== null && <ProjectModal />}
 
       <div>
-        <h2 className="text-2xl sm:text-3xl text-coffee-300">
-          Recent projects
-        </h2>
+        <h2 className="text-2xl sm:text-3xl text-heading">Recent projects</h2>
         <p className="text-sm sm:text-base text-stone-400 mb-5">
           Digital Iceland
         </p>
@@ -248,34 +246,35 @@ export default function Projects() {
         <div className="flex justify-center">
           <button
             onClick={toggleSeeMore}
-            className="mt-5 text-coffee-300 hover:text-coffee-400 transition-colors cursor-pointer flex items-center gap-1"
+            className="mt-5 text-heading hover:text-white transition-colors cursor-pointer flex items-center gap-1"
           >
             {showAll ? (
               <>
-                <MdExpandLess /> See less
+                <MdExpandLess className="text-accent" /> See less
               </>
             ) : (
               <>
-                <MdExpandMore /> See more
+                <MdExpandMore className="text-accent" /> See more
               </>
             )}
           </button>
         </div>
       </div>
       <div>
-        <h2 className="text-2xl sm:text-3xl text-coffee-300">Other projects</h2>
+        <h2 className="text-2xl sm:text-3xl text-heading">Other projects</h2>
         <p className="text-sm sm:text-base text-stone-400 mb-5">
           Kosmos & Kaos and Novomatic
         </p>
         <p className="text-lg sm:text-xl">
           My previous projects{" "}
-          <MdAlternateEmail className="inline-block text-xs" />
+          <MdAlternateEmail className="inline-block text-xs text-accent" />
           Kosmos & Kaos include various frontend work for different clients,
           such as Kringlan (building both their website and app), Herjólfur,
           Aðaltorg, Alþingi and others.
         </p>
         <p className="text-lg sm:text-xl pt-5">
-          My projects <MdAlternateEmail className="inline-block text-xs" />
+          My projects{" "}
+          <MdAlternateEmail className="inline-block text-xs text-accent" />
           Novomatic included various frontend / fullstack work for implementing
           solutions used to service lottery games and administration around it.
         </p>

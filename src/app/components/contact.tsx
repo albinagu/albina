@@ -130,9 +130,9 @@ export default function Contact() {
 
   return (
     <section>
-      <h2 className="flex items-center gap-3 text-[1.75rem] sm:text-3xl font-medium text-coffee-300 mb-5 sm:mb-4">
-        {/* Short coffee line in front, so the heading is easy to spot */}
-        <span aria-hidden className="h-px w-6 sm:w-8 bg-coffee-300/60" />
+      <h2 className="flex items-center gap-3 text-[1.75rem] sm:text-3xl font-medium text-heading mb-5 sm:mb-4">
+        {/* Short pink line in front, so the heading is easy to spot */}
+        <span aria-hidden className="h-px w-6 sm:w-8 bg-accent" />
         Say hi
       </h2>
 
@@ -158,8 +158,8 @@ export default function Contact() {
                   from === "me"
                     ? // Albina's bubbles: glass, on the left
                       "glass-card self-start rounded-2xl rounded-bl-md text-coffee-100"
-                    : // The visitor's bubbles: warm coffee, on the right
-                      "self-end rounded-2xl rounded-br-md bg-coffee-300/85 text-black whitespace-pre-wrap break-words"
+                    : // The visitor's bubbles: warm cream, on the right
+                      "self-end rounded-2xl rounded-br-md bg-heading/90 text-black whitespace-pre-wrap break-words"
                 }`}
               >
                 {text}
@@ -265,7 +265,7 @@ export default function Contact() {
               type="submit"
               aria-label={askingEmail ? "Send email" : "Send message"}
               disabled={status === "sending" || (!draft.trim() && !justSent)}
-              className="grid h-11 w-11 sm:h-12 sm:w-12 shrink-0 place-items-center rounded-full bg-coffee-300 text-black transition-[filter,scale,opacity] duration-200 hover:brightness-110 hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:brightness-100 disabled:hover:scale-100 cursor-pointer disabled:cursor-default"
+              className="grid h-11 w-11 sm:h-12 sm:w-12 shrink-0 place-items-center rounded-full bg-accent text-black transition-[filter,scale,opacity] duration-200 hover:brightness-110 hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:brightness-100 disabled:hover:scale-100 cursor-pointer disabled:cursor-default"
             >
               {justSent ? (
                 <HiCheck className="h-6 w-6" />

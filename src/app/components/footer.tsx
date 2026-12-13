@@ -38,7 +38,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label={label}
               // Small liquid glass buttons with the same rounded corners as the cards
-              className="glass-card grid place-items-center w-12 h-12 text-coffee-100 transition-[filter,scale] duration-200 hover:brightness-125 hover:scale-105 active:scale-95"
+              className="glass-card grid place-items-center w-12 h-12 text-accent transition-[filter,scale] duration-200 hover:brightness-125 hover:scale-105 active:scale-95"
             >
               {icon}
             </Link>

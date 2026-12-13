@@ -4,7 +4,7 @@ import Skills from "./components/skills"
 import NameAndTitle from "./components/nameAndTitle"
 import Contact from "./components/contact"
 import Footer from "./components/footer"
-import Decoration from "./components/decoration"
+// import Decoration from "./components/decoration"
 import Languages from "./components/languages"
 import { IntroFadeIn, ScrollFadeIn } from "./components/fadeIn"
 import Gallery from "./components/gallery"
@@ -30,7 +30,7 @@ const Section = ({
   id: string
   children: React.ReactNode
 }) => (
-  <section id={id} className="relative isolate py-32 sm:py-56">
+  <section id={id} className="relative isolate py-16 sm:py-56">
     {/* Big faint section name sliding behind the content */}
     <BackgroundWord word={id} />
     <ScrollFadeIn className="mx-auto w-full lg:w-2/3 px-4">
@@ -42,19 +42,19 @@ const Section = ({
 export default function Home() {
   return (
     // "isolate" lets the cursor glow sit above this background but below the content
-    <div className="relative isolate bg-black text-white min-h-screen">
+    <div className="relative isolate bg-page text-white min-h-screen">
       {/* Soft glow that follows the mouse */}
       <CursorGlow />
 
-      {/* Decoration at the very top of the page */}
-      <Decoration />
+      {/* Decoration at the very top of the page (hidden for now, to try the page without it) */}
+      {/* <Decoration /> */}
 
       {/* Intro with name, then the photo gallery.
           Fills exactly the first screen; the gallery is centred in the space under the name.
           Sits above the top wave so the wave never covers the name. */}
       <section
         id="intro"
-        className="relative z-10 flex h-screen supports-[height:100svh]:h-svh min-h-[560px] flex-col pt-28 pb-4"
+        className="relative z-10 flex h-screen supports-[height:100svh]:h-svh min-h-[560px] flex-col pt-16 sm:pt-20 pb-4"
       >
         <IntroFadeIn className="mx-auto w-full lg:w-2/3 flex min-h-0 flex-1 flex-col px-4">
           <NameAndTitle />
@@ -63,7 +63,7 @@ export default function Home() {
 
           <div
             id="gallery"
-            className="mt-6 sm:mt-8 flex min-h-0 flex-1 flex-col justify-start sm:justify-center"
+            className="mt-6 sm:mt-8 flex min-h-0 flex-1 flex-col justify-center"
           >
             <Gallery showHeading={false} fitToParent />
           </div>

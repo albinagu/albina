@@ -8,16 +8,16 @@ const grotesk = Space_Grotesk({
 })
 
 export const metadata: Metadata = {
-  title: "Albina Guseynova | Web Developer",
+  title: "Albína Guseynova | Web Developer",
   description:
-    "Albina Guseynova, a web developer in Reykjavík, Iceland. Experience, education, skills and a few photos.",
+    "Albína Guseynova, a web developer in Reykjavík, Iceland. Experience, education, skills and a few photos.",
   metadataBase: new URL("https://albinagu.netlify.app"),
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "/",
-    title: "Albina Guseynova | Web Developer",
-    siteName: "Albina Guseynova",
+    title: "Albína Guseynova | Web Developer",
+    siteName: "Albína Guseynova",
     // The link preview image comes from opengraph-image.jpg next to this file
   },
   twitter: { card: "summary_large_image" },

@@ -1,7 +1,7 @@
 export default function AboutMe() {
   return (
     <p className="sm:text-xl">
-      Hi! I am Albina. Originally, I am from Russia but moved to Iceland in 2010
+      Hi! I am Albína. Originally, I am from Russia but moved to Iceland in 2010
       and have been living here since. I hold a degree in Computer Science from
       Reykjavik University, with a focus on UX and UI design. Currently working
       as a web developer, I have dedicated recent years to the Digital Iceland,

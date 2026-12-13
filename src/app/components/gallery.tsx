@@ -19,7 +19,7 @@ import {
 const photos = [
   {
     src: photo3,
-    alt: "Albina by a lake among mountains, with flowers in front",
+    alt: "Albína by a lake among mountains, with flowers in front",
   },
   {
     src: photo2,

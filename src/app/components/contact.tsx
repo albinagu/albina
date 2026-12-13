@@ -166,10 +166,10 @@ export default function Contact() {
               </motion.li>
             ))}
             {typing && (
-              // Albina is typing: three dots that bounce one after another
+              // Albína is typing: three dots that bounce one after another
               <motion.li
                 key="typing"
-                aria-label="Albina is typing"
+                aria-label="Albína is typing"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}

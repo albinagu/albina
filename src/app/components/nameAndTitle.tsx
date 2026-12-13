@@ -3,10 +3,10 @@ import { HiOutlineBriefcase, HiOutlineMapPin } from "react-icons/hi2"
 export default function NameAndTitle() {
   return (
     <section>
-      {/* Space Grotesk's heaviest weight is bold (700) */}
-      {/* Phones: two lines, so the name can be bigger. Wider screens: one line */}
-      <h1 className="text-[18.5vw] tracking-tighter sm:tracking-tight leading-[0.95] sm:text-[min(16vw,4.5rem)] sm:leading-[1.05] lg:text-[5.75rem] font-bold mb-5 text-heading">
-        Albina <span className="block sm:inline">Guseynova</span>
+      {/* Only the first name is shown, big. The surname is there only for screen
+          readers and search engines */}
+      <h1 className="text-[26vw] sm:text-[min(20vw,6.5rem)] lg:text-[8rem] leading-[0.9] tracking-tight font-medium mb-5 text-heading">
+        Albína <span className="sr-only">Guseynova</span>
       </h1>
       {/* Current work and location side by side; on narrow phones the second wraps below */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1">

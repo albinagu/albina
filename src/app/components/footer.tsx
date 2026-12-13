@@ -28,7 +28,7 @@ export default function Footer() {
       {/* Same spacing as the sections, so the name and icons sit like a section word and its heading */}
       <div className="relative isolate overflow-hidden pt-32 sm:pt-56 pb-12">
         {/* Big faint name above the icons, sliding like the section background words */}
-        <BackgroundWord word="Albina" />
+        <BackgroundWord word="Albína" />
         <div className="mx-auto w-full lg:w-2/3 px-4 flex justify-center items-center gap-6">
           {icons.map(({ icon, url, label }) => (
             <Link

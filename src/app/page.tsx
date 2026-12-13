@@ -30,7 +30,7 @@ const Section = ({
   id: string
   children: React.ReactNode
 }) => (
-  <section id={id} className="relative isolate py-16 sm:py-56">
+  <section id={id} className="relative isolate py-24 sm:py-56">
     {/* Big faint section name sliding behind the content */}
     <BackgroundWord word={id} />
     <ScrollFadeIn className="mx-auto w-full lg:w-2/3 px-4">

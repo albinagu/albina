@@ -27,10 +27,32 @@ const SHAPES = {
       "M57 45 L66 48 L68 39",
     ],
   },
-  heart: {
-    viewBox: "0 0 32 32",
+  // Loose hand-drawn loop, slightly open like a quick pen circle
+  loop: {
+    viewBox: "0 0 48 48",
     paths: [
-      "M16 27 C6 20, 3 13, 7 8 C11 4, 15 7, 16 11 C17 7, 22 4, 26 8 C30 13, 26 20, 16 27 Z",
+      "M24 6 C36 5, 43 15, 41 26 C39 37, 27 43, 16 39 C6 35, 4 22, 10 13 C14 8, 20 6, 27 7",
+    ],
+  },
+  // Spiral winding outwards
+  spiral: {
+    viewBox: "0 0 48 48",
+    paths: [
+      "M24 24 C24 21, 28 21, 28 24 C28 29, 20 29, 20 24 C20 17, 32 17, 32 24 C32 33, 16 33, 16 24 C16 13, 38 13, 38 26",
+    ],
+  },
+  // Short lines bursting out from a centre
+  burst: {
+    viewBox: "0 0 40 40",
+    paths: [
+      "M20 4 L20 11",
+      "M20 29 L20 36",
+      "M4 20 L11 20",
+      "M29 20 L36 20",
+      "M9 9 L14 14",
+      "M26 26 L31 31",
+      "M31 9 L26 14",
+      "M14 26 L9 31",
     ],
   },
   // Four-pointed star
@@ -40,39 +62,10 @@ const SHAPES = {
       "M16 3 C17 12, 20 15, 29 16 C20 17, 17 20, 16 29 C15 20, 12 17, 3 16 C12 15, 15 12, 16 3 Z",
     ],
   },
-  // </> for work
-  code: {
-    viewBox: "0 0 48 32",
-    paths: ["M14 6 L4 16 L14 26", "M34 6 L44 16 L34 26", "M27 4 L21 28"],
-  },
-  // Graduation cap for education
-  cap: {
-    viewBox: "0 0 48 40",
-    paths: [
-      "M4 14 L24 6 L44 14 L24 22 Z",
-      "M12 18 L12 28 C18 33, 30 33, 36 28 L36 18",
-      "M44 14 L44 26",
-    ],
-  },
-  // Speech bubble with three dots, for languages
-  bubble: {
-    viewBox: "0 0 48 40",
-    paths: [
-      "M10 6 C6 6, 4 8, 4 12 L4 24 C4 28, 6 30, 10 30 L14 30 L12 37 L22 30 L38 30 C42 30, 44 28, 44 24 L44 12 C44 8, 42 6, 38 6 Z",
-      "M16 18 h0.5",
-      "M24 18 h0.5",
-      "M32 18 h0.5",
-    ],
-  },
-  // Paper plane with a little trail, for the chat
-  plane: {
-    viewBox: "0 0 48 40",
-    paths: [
-      "M4 18 L44 4 L32 36 L22 24 Z",
-      "M22 24 L44 4",
-      "M3 32 C7 34, 11 34, 15 31",
-    ],
-  },
+
+
+
+
   // Wavy line
   squiggle: {
     viewBox: "0 0 60 16",
@@ -104,7 +97,7 @@ export default function Doodles({ items }: { items: DoodleItem[] }) {
             key={shape + className}
             viewBox={viewBox}
             fill="none"
-            className={`absolute h-auto text-heading opacity-50 ${className}`}
+            className={`absolute h-auto text-heading opacity-35 ${className}`}
           >
             {paths.map((d, i) => (
               <motion.path

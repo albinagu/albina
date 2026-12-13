@@ -29,8 +29,7 @@ body {
   /* Page background: near-black with a hint of the darkest coffee */
   --color-page: color-mix(in srgb, var(--color-coffee-950) 45%, #000);
 
-  /* Glows */
-  --color-glow: #e8c38a; /* warm caramel-cream light: the chat box while typing */
+  /* Accent and glow */
   /* Soft pink accent, used only on small details: heading lines, icons, links, the
      send button, the typing cursor and the big faint words behind sections */
   --color-accent: #f29bbd;

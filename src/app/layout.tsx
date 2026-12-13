@@ -23,9 +23,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 }
 
-// Black browser bar on phones, so it blends into the page
+// Browser bar on phones in the page background colour (--color-page in globals.css),
+// so it blends into the page
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#0e0905",
   colorScheme: "dark",
 }
 

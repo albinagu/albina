@@ -208,8 +208,8 @@ export default function Contact() {
           <label htmlFor="contact-message" className="sr-only">
             {askingEmail ? "Your email" : "Your message"}
           </label>
-          {/* Glass box like the cards; its edge glows warm while someone is typing */}
-          <div className="glass-card flex items-end gap-2 rounded-[1.75rem] p-2 pl-5 sm:rounded-3xl sm:p-3 sm:pl-6 transition-shadow duration-500 focus-within:shadow-[0_0_24px_color-mix(in_srgb,var(--color-glow)_30%,transparent)]">
+          {/* Glass box like the cards; its edge glows soft pink while someone is typing */}
+          <div className="glass-card flex items-end gap-2 rounded-[1.75rem] p-2 pl-5 sm:rounded-3xl sm:p-3 sm:pl-6 transition-shadow duration-500 focus-within:shadow-[0_0_24px_color-mix(in_srgb,var(--color-accent)_30%,transparent)]">
             {askingEmail ? (
               // While asking for an email: a one-line email field
               <input

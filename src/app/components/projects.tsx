@@ -161,7 +161,7 @@ export default function Projects() {
                 <div className="flex flex-wrap gap-3">
                   <div className="flex-1 min-w-[160px] bg-stone-700/30 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-stone-700/20">
                     <div className="flex items-center gap-2 mb-2">
-                      <BsPerson className="text-coffee-400" />
+                      <BsPerson className="text-accent" />
                       <h3 className="text-sm font-medium text-stone-300">
                         Role
                       </h3>
@@ -171,7 +171,7 @@ export default function Projects() {
 
                   <div className="flex-1 min-w-[160px] bg-stone-700/30 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-stone-700/20">
                     <div className="flex items-center gap-2 mb-2">
-                      <BsCalendar className="text-coffee-400" />
+                      <BsCalendar className="text-accent" />
                       <h3 className="text-sm font-medium text-stone-300">
                         Year
                       </h3>
@@ -182,7 +182,7 @@ export default function Projects() {
 
                 <div className="bg-stone-700/30 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-stone-700/20">
                   <div className="flex items-center gap-2 mb-3">
-                    <BsCode className="text-coffee-400" />
+                    <BsCode className="text-accent" />
                     <h3 className="text-sm font-medium text-stone-300">
                       Technologies
                     </h3>

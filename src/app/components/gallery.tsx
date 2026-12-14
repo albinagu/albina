@@ -48,20 +48,9 @@ const DRAG_FACTOR = 0.35 // degrees per pixel dragged
 const DRAG_THRESHOLD = 6 // pixels to move before deciding between spinning and scrolling
 const FRICTION = 0.95 // how much a flick slows down per 60fps frame
 const FRAME_MS = 1000 / 60
+const ENTRY_SPIN = 1.1 // starting speed of the one-time spin when the wheel comes into view (~one turn)
 
-const WHEEL_PADDING = 80 // the wheel's vertical padding (py-10 = 40px top + bottom)
-const MIN_CARD_HEIGHT = 150 // small enough that the wheel always fits the first screen, even on 320×568 phones
-
-export default function Gallery({
-  showHeading = true,
-  fitToParent = false,
-}: {
-  /** Hide the "Gallery / Just for fun" heading, e.g. when placed in the intro */
-  showHeading?: boolean
-  /** Shrink the photos so the wheel fits the height of its parent element */
-  fitToParent?: boolean
-}) {
-  const rootRef = useRef<HTMLElement>(null)
+export default function Gallery() {
   const rotation = useMotionValue(0)
   const reduceMotion = useReducedMotion()
 
@@ -79,34 +68,30 @@ export default function Gallery({
   const lastT = useRef(0)
   const velocity = useRef(0)
 
-  // Cards sized to the screen; with fitToParent, also shrink them to fit the available height
+  // The first time the wheel fades in, give it a fast spin that slows into the usual drift
+  const entered = useInView(wheelRef, { once: true, amount: 0.3 })
   useEffect(() => {
-    const parent = rootRef.current?.parentElement
+    if (entered && !reduceMotion) velocity.current = ENTRY_SPIN
+  }, [entered, reduceMotion])
+
+  // Cards sized to the screen
+  useEffect(() => {
     const update = () => {
       // On phones the cards take most of the screen width (up to 320px)
       const phoneW = Math.min(320, Math.round(window.innerWidth * 0.8))
-      const base =
+      setCard(
         window.innerWidth < 640
           ? { w: phoneW, h: Math.round((phoneW * 328) / 250) }
           : window.innerWidth < 1280
             ? { w: 340, h: 440 }
-            : { w: 440, h: 570 } // larger photos on wide screens
-      if (!fitToParent || !parent) return setCard(base)
-      const available = parent.clientHeight - WHEEL_PADDING
-      const h = Math.max(MIN_CARD_HEIGHT, Math.min(base.h, available))
-      setCard({ w: Math.round((base.w * h) / base.h), h: Math.round(h) })
+            : { w: 440, h: 570 }, // larger photos on wide screens
+      )
     }
     update()
     setMeasured(true)
     window.addEventListener("resize", update)
-    // The space under the name can change without a window resize (e.g. fonts loading)
-    const observer = fitToParent && parent ? new ResizeObserver(update) : null
-    if (observer && parent) observer.observe(parent)
-    return () => {
-      window.removeEventListener("resize", update)
-      observer?.disconnect()
-    }
-  }, [fitToParent])
+    return () => window.removeEventListener("resize", update)
+  }, [])
 
   // Space pushed between the cards; smaller on phones, where the cards are smaller too
   const gap = card.w < 300 ? 12 : 24
@@ -116,18 +101,13 @@ export default function Gallery({
     // Nothing to animate while off-screen or while being dragged
     if (!inView || dragging.current) return
 
-    // Momentum after a flick (decay scaled by frame time so 60Hz and 120Hz feel the same)
-    if (Math.abs(velocity.current) > 0.002) {
-      rotation.set(rotation.get() + velocity.current * delta)
-      velocity.current *= FRICTION ** (delta / FRAME_MS)
-      return
-    }
-    velocity.current = 0
-
-    // Slow automatic spin
-    if (!reduceMotion) {
-      rotation.set(rotation.get() + AUTO_SPEED * delta)
-    }
+    // Slow automatic spin, plus any momentum from a flick or the entry spin on top of it,
+    // so the wheel eases straight into its drift without stopping in between
+    // (decay scaled by frame time so 60Hz and 120Hz feel the same)
+    const base = reduceMotion ? 0 : AUTO_SPEED
+    rotation.set(rotation.get() + (base + velocity.current) * delta)
+    velocity.current *= FRICTION ** (delta / FRAME_MS)
+    if (Math.abs(velocity.current) < 0.0005) velocity.current = 0
   })
 
   const onPointerDown = (e: React.PointerEvent) => {
@@ -187,18 +167,10 @@ export default function Gallery({
   }
 
   return (
-    <section
-      ref={rootRef}
-      aria-label={showHeading ? undefined : "Photo gallery"}
-    >
-      {showHeading && (
-        <>
-          <h2 className="text-2xl sm:text-3xl text-heading">Gallery</h2>
-          <p className="text-sm sm:text-base text-stone-400 mb-5">
-            Just for fun
-          </p>
-        </>
-      )}
+    <section>
+      <h2 className="flex items-center gap-3 text-[1.75rem] sm:text-3xl font-medium text-heading mb-5 sm:mb-4">
+        Gallery
+      </h2>
 
       <motion.div
         ref={wheelRef}
@@ -208,8 +180,8 @@ export default function Gallery({
           touchAction: "pan-y",
           visibility: measured ? "visible" : "hidden",
         }}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
+        initial={{ opacity: 0, scale: 0.85 }}
+        whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.8 }}
         onPointerDown={onPointerDown}

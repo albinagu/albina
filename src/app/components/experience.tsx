@@ -37,8 +37,6 @@ export default function Experience() {
   return (
     <section>
       <h2 className="flex items-center gap-3 text-[1.75rem] sm:text-3xl font-medium text-heading mb-5 sm:mb-4">
-        {/* Short pink line in front, so the heading is easy to spot */}
-        <span aria-hidden className="h-px w-6 sm:w-8 bg-accent" />
         Experience
       </h2>
       <div className="grid gap-4 sm:grid-cols-2 text-lg sm:text-xl">

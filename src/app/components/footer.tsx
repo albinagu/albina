@@ -2,8 +2,6 @@ import { FaLinkedinIn, FaInstagram, FaRegEnvelope } from "react-icons/fa"
 
 import Link from "next/link"
 
-import BackgroundWord from "./backgroundWord"
-
 export default function Footer() {
   const icons = [
     {
@@ -25,10 +23,8 @@ export default function Footer() {
 
   return (
     <footer>
-      {/* Same spacing as the sections, so the name and icons sit like a section word and its heading */}
-      <div className="relative isolate overflow-hidden pt-32 sm:pt-56 pb-12">
-        {/* Big faint name above the icons, sliding like the section background words */}
-        <BackgroundWord word="Albína" />
+      {/* The icons sit at the bottom of the first screen, under the cards */}
+      <div className="pt-4 pb-6 sm:pb-8">
         <div className="mx-auto w-full lg:w-2/3 px-4 flex justify-center items-center gap-6">
           {icons.map(({ icon, url, label }) => (
             <Link

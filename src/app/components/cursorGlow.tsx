@@ -5,7 +5,7 @@ import { motion, useMotionValue, useSpring } from "framer-motion"
 
 const SIZE = 240 // diameter of the glow in pixels
 
-// A soft, blurry coffee-coloured light that trails behind the mouse.
+// A soft, blurry lavender-tinted light that trails behind the mouse.
 // Only on devices with a mouse, and off for visitors who prefer less motion.
 export default function CursorGlow() {
   const [enabled, setEnabled] = useState(false)

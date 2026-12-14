@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { HiArrowUp, HiCheck } from "react-icons/hi2"
+import SectionHeading from "./sectionHeading"
 
 type Status = "idle" | "sending" | "error"
 // "message": the box takes a message. "email": after a message, the box asks for an email.
@@ -130,9 +131,7 @@ export default function Contact() {
 
   return (
     <section>
-      <h2 className="flex items-center gap-3 text-[1.75rem] sm:text-3xl font-medium text-heading mb-5 sm:mb-4">
-        Say hi
-      </h2>
+      <SectionHeading>Say hi</SectionHeading>
 
       <div className="flex flex-col">
         {/* The conversation. Always on the page (so screen readers announce new bubbles),
@@ -155,8 +154,8 @@ export default function Contact() {
                 className={`max-w-[85%] px-5 py-3.5 sm:px-6 sm:py-4 text-lg sm:text-xl ${
                   from === "me"
                     ? // Albina's bubbles: glass, on the left
-                      "glass-card self-start rounded-2xl rounded-bl-md text-coffee-100"
-                    : // The visitor's bubbles: warm cream, on the right
+                      "glass-card self-start rounded-2xl rounded-bl-md text-ink-100"
+                    : // The visitor's bubbles: pale off-white, on the right
                       "self-end rounded-2xl rounded-br-md bg-heading/90 text-black whitespace-pre-wrap break-words"
                 }`}
               >
@@ -177,7 +176,7 @@ export default function Contact() {
                 {[0, 150, 300].map((delay) => (
                   <span
                     key={delay}
-                    className="h-2.5 w-2.5 rounded-full bg-coffee-200/80 animate-bounce motion-reduce:animate-none"
+                    className="h-2.5 w-2.5 rounded-full bg-ink-200/80 animate-bounce motion-reduce:animate-none"
                     style={{ animationDelay: `${delay}ms` }}
                   />
                 ))}
@@ -206,7 +205,7 @@ export default function Contact() {
           <label htmlFor="contact-message" className="sr-only">
             {askingEmail ? "Your email" : "Your message"}
           </label>
-          {/* Glass box like the cards; its edge glows soft pink while someone is typing */}
+          {/* Glass box like the cards; its edge glows soft lavender while someone is typing */}
           <div className="glass-card flex items-end gap-2 rounded-[1.75rem] p-2 pl-5 sm:rounded-3xl sm:p-3 sm:pl-6 transition-shadow duration-500 focus-within:shadow-[0_0_24px_color-mix(in_srgb,var(--color-accent)_30%,transparent)]">
             {askingEmail ? (
               // While asking for an email: a one-line email field
@@ -223,7 +222,7 @@ export default function Contact() {
                   if (status === "error") setStatus("idle")
                 }}
                 placeholder="Your email…"
-                className="block min-w-0 flex-1 self-center bg-transparent py-2.5 sm:py-3 text-base sm:text-xl text-coffee-100 placeholder:text-stone-500 outline-none"
+                className="block min-w-0 flex-1 self-center bg-transparent py-2.5 sm:py-3 text-base sm:text-xl text-ink-100 placeholder:text-zinc-500 outline-none"
               />
             ) : (
               <textarea
@@ -246,7 +245,7 @@ export default function Contact() {
                   }
                 }}
                 placeholder="Write me a message…"
-                className="block flex-1 resize-none self-center bg-transparent py-2.5 sm:py-3 sm:min-h-[5.25rem] text-base sm:text-xl text-coffee-100 placeholder:text-stone-500 outline-none"
+                className="block flex-1 resize-none self-center bg-transparent py-2.5 sm:py-3 sm:min-h-[5.25rem] text-base sm:text-xl text-ink-100 placeholder:text-zinc-500 outline-none"
               />
             )}
             {askingEmail && (
@@ -254,7 +253,7 @@ export default function Contact() {
                 type="button"
                 onClick={skip}
                 disabled={status === "sending"}
-                className="self-center px-2 text-sm sm:text-base text-stone-400 transition-colors hover:text-coffee-100 cursor-pointer disabled:opacity-40 disabled:cursor-default"
+                className="self-center px-2 text-sm sm:text-base text-zinc-400 transition-colors hover:text-ink-100 cursor-pointer disabled:opacity-40 disabled:cursor-default"
               >
                 Skip
               </button>
@@ -277,7 +276,7 @@ export default function Contact() {
 
           <p
             role="status"
-            className="mt-2 pl-5 sm:pl-6 text-sm sm:text-base text-stone-400 min-h-[1.25rem]"
+            className="mt-2 pl-5 sm:pl-6 text-sm sm:text-base text-zinc-400 min-h-[1.25rem]"
           >
             {emailError && "That email doesn't look quite right."}
             {status === "error" &&

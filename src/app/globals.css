@@ -6,34 +6,45 @@
 }
 
 body {
-  font-family: var(--font-grotesk-sans), Arial, sans-serif;
+  font-family: var(--font-sora), Arial, sans-serif;
 }
 
-/* Espresso / coffee main colour */
+/* Small labels and details (font-mono): JetBrains Mono. "inline" puts the font straight into
+   the font-mono class, because the font's name is only known inside <body>, not on :root */
+@theme inline {
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
 @theme static {
-  --color-coffee-50: #f6f1ec;
-  --color-coffee-100: #ebe0d6;
-  --color-coffee-200: #d6c0ad;
-  --color-coffee-300: #b8906f;
-  --color-coffee-400: #9c7355;
-  --color-coffee-500: #7f5a40;
-  --color-coffee-600: #684731;
-  --color-coffee-700: #553826;
-  --color-coffee-800: #3f291b;
-  --color-coffee-900: #2e1d13;
-  --color-coffee-950: #1f130c;
+  /* Deep violet-slate main colour, to match the neon lavender accent */
+  --color-ink-50: #f4f2fa;
+  --color-ink-100: #e7e3f5;
+  --color-ink-200: #cfc8e8;
+  --color-ink-300: #ab9fd2;
+  --color-ink-400: #8a7cb6;
+  --color-ink-500: #6c5f96;
+  --color-ink-600: #554a78;
+  --color-ink-700: #41385d;
+  --color-ink-800: #2d2742;
+  --color-ink-900: #1d192b;
+  --color-ink-950: #110e1a;
 
-  /* Your name and the section headings: a warm cream */
-  --color-heading: #f3e6d8;
+  /* Your name and the section headings: a soft lilac white */
+  --color-heading: #efeaf8;
 
-  /* Page background: near-black with a hint of the darkest coffee */
-  --color-page: color-mix(in srgb, var(--color-coffee-950) 15%, #000);
+  /* Page background: near-black with a hint of the darkest violet */
+  --color-page: color-mix(in srgb, var(--color-ink-950) 15%, #000);
 
   /* Accent and glow */
-  /* Soft pink accent, used only on small details: heading lines, icons, links, the
-     send button, the typing cursor and the big faint words behind sections */
-  --color-accent: #f29bbd;
-  --color-cursor-glow: color-mix(in srgb, var(--color-accent) 26%, #000); /* soft dusky-pink haze that follows the mouse */
+  /* Neon lavender accent against the dark violet page, used only on small details: heading
+     lines, icons, links, the send button, the typing cursor, doodle details and the big
+     faint words behind sections */
+  --color-accent: #b88cff;
+  --color-cursor-glow: color-mix(
+    in srgb,
+    var(--color-accent) 14%,
+    #000
+  ); /* faint lavender haze that follows the mouse */
 }
 
 /* Skills row: slides the doubled list left by half its width, so it loops seamlessly */
@@ -51,6 +62,20 @@ body {
   will-change: transform;
   backface-visibility: hidden;
 }
+/* Neon: everything in the accent colour glows softly, like a lit tube. The big faint words
+   behind sections are left out, as a glow on those would only muddy them */
+.text-accent {
+  filter: drop-shadow(
+      0 0 3px color-mix(in srgb, var(--color-accent) 70%, transparent)
+    )
+    drop-shadow(
+      0 0 8px color-mix(in srgb, var(--color-accent) 35%, transparent)
+    );
+}
+/* Rows that slide the other way, right instead of left */
+.skills-marquee--reverse {
+  animation-direction: reverse;
+}
 /* Stop while someone hovers, so they can read a skill */
 .skills-row:hover .skills-marquee {
   animation-play-state: paused;
@@ -63,8 +88,8 @@ body {
 }
 
 @layer components {
-  /* Liquid glass card in cool coffee tones: mocha-tinted glass fading to dark roast, blurred,
-   with a creamy rim and a warm light reflection */
+  /* Liquid glass card in violet tones: lilac tinted glass fading to deep slate,
+   blurred, with a pale rim and a soft light reflection */
   .glass-card {
     position: relative;
     isolation: isolate;
@@ -72,18 +97,18 @@ body {
     border-radius: 1rem;
     background: linear-gradient(
       135deg,
-      rgb(168 146 128 / 0.1),
-      rgb(74 60 50 / 0.1) 55%,
-      rgb(40 32 27 / 0.22)
+      rgb(150 140 175 / 0.1),
+      rgb(62 55 82 / 0.1) 55%,
+      rgb(33 29 44 / 0.22)
     );
     -webkit-backdrop-filter: blur(24px) saturate(180%);
     backdrop-filter: blur(24px) saturate(180%);
     /* Own GPU layer, so the blur isn't redrawn with the page while scrolling (less flicker) */
     transform: translateZ(0);
     box-shadow:
-      inset 0 1px 1px rgb(228 222 216 / 0.06),
-      inset 0 -1px 1px rgb(168 146 128 / 0.06),
-      0 12px 32px -12px rgb(26 21 18 / 0.85);
+      inset 0 1px 1px rgb(226 220 238 / 0.06),
+      inset 0 -1px 1px rgb(150 140 175 / 0.06),
+      0 12px 32px -12px rgb(22 19 30 / 0.85);
   }
   /* Rim of light that is brightest at the top-left and fades around the edge */
   .glass-card::before {
@@ -94,10 +119,10 @@ body {
     padding: 1px;
     background: linear-gradient(
       135deg,
-      rgb(228 222 216 / 0.14),
-      rgb(168 146 128 / 0.04) 45%,
-      rgb(168 146 128 / 0) 65%,
-      rgb(168 146 128 / 0.06)
+      rgb(226 220 238 / 0.14),
+      rgb(150 140 175 / 0.04) 45%,
+      rgb(150 140 175 / 0) 65%,
+      rgb(150 140 175 / 0.06)
     );
     mask:
       linear-gradient(#000 0 0) content-box exclude,
@@ -112,7 +137,7 @@ body {
     z-index: -1;
     background: radial-gradient(
       120% 80% at 0% 0%,
-      rgb(228 222 216 / 0.04),
+      rgb(226 220 238 / 0.04),
       transparent 55%
     );
     pointer-events: none;
@@ -120,49 +145,61 @@ body {
 
   /* Lighter glass for 3D-rotated cards (the spinning wheel). Blur, the masked rim and the
    reflection layer are costly to redraw every frame and cause flicker, so this uses a plain
-   thin mocha border instead. Back sides stay visible, as the wheel shows them on purpose. */
+   thin lilac border instead. Back sides stay visible, as the wheel shows them on purpose. */
   /* Clearer, shinier glass for the section cards: see-through, so cards below show blurred
      through the ones on top, with a bright rim and a soft sheen across the top corner */
   .glass-card--liquid {
     background: linear-gradient(
       140deg,
-      rgb(255 240 228 / 0.11),
-      rgb(168 146 128 / 0.05) 45%,
-      rgb(30 24 20 / 0.28)
+      rgb(244 236 255 / 0.11),
+      rgb(150 140 175 / 0.05) 45%,
+      rgb(25 21 34 / 0.28)
     );
     -webkit-backdrop-filter: blur(14px) saturate(115%);
     backdrop-filter: blur(14px) saturate(115%);
+    /* Depth: a bright top edge and a darker lower edge make the glass look thick, and three
+       layers of shadow (close and sharp, middle, far and soft) lift it off the page */
     box-shadow:
-      inset 0 1px 0 rgb(255 246 238 / 0.22),
-      inset 0 -1px 0 rgb(255 246 238 / 0.06),
-      inset 0 0 28px rgb(255 240 228 / 0.05),
-      0 20px 44px -16px rgb(0 0 0 / 0.85);
+      inset 0 1px 0 rgb(248 242 255 / 0.28),
+      inset 0 -1px 0 rgb(0 0 0 / 0.35),
+      inset 0 -18px 30px -18px rgb(0 0 0 / 0.45),
+      inset 0 0 28px rgb(244 236 255 / 0.05),
+      0 1px 2px rgb(0 0 0 / 0.45),
+      0 8px 18px -6px rgb(0 0 0 / 0.55),
+      0 30px 60px -14px rgb(0 0 0 / 0.85);
+    transition: box-shadow 0.3s ease;
   }
+  /* Held cards rise higher: their shadow grows and softens */
+  .glass-card--liquid:active {
+    box-shadow:
+      inset 0 1px 0 rgb(248 242 255 / 0.28),
+      inset 0 -1px 0 rgb(0 0 0 / 0.35),
+      inset 0 -18px 30px -18px rgb(0 0 0 / 0.45),
+      inset 0 0 28px rgb(244 236 255 / 0.05),
+      0 2px 4px rgb(0 0 0 / 0.35),
+      0 18px 32px -8px rgb(0 0 0 / 0.55),
+      0 50px 90px -20px rgb(0 0 0 / 0.9);
+  }
+  /* No border on the section cards: just the glass and its shadow */
   .glass-card--liquid::before {
-    background: linear-gradient(
-      140deg,
-      rgb(255 246 238 / 0.38),
-      rgb(255 246 238 / 0.06) 40%,
-      rgb(255 246 238 / 0) 60%,
-      rgb(255 246 238 / 0.14)
-    );
+    content: none;
   }
   .glass-card--liquid::after {
     background: radial-gradient(
       90% 55% at 15% 0%,
-      rgb(255 246 238 / 0.1),
+      rgb(248 242 255 / 0.1),
       transparent 60%
     );
   }
   .glass-card--flat {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    border: 1px solid rgb(168 146 128 / 0.18);
+    border: 1px solid rgb(150 140 175 / 0.18);
     /* No outer shadow: it reaches past the card edge into the next card in the ring, the browser
      cannot tell which is in front, and the edges flicker. Inner highlights stay. */
     box-shadow:
-      inset 0 1px 1px rgb(228 222 216 / 0.06),
-      inset 0 -1px 1px rgb(168 146 128 / 0.06);
+      inset 0 1px 1px rgb(226 220 238 / 0.06),
+      inset 0 -1px 1px rgb(150 140 175 / 0.06);
   }
   .glass-card--flat::before,
   .glass-card--flat::after {

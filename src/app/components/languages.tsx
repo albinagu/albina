@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useReducedMotion } from "framer-motion"
+import SectionHeading from "./sectionHeading"
 
 const languages = [
   { name: "English", level: "Professional", greeting: "Hello" },
@@ -51,9 +52,7 @@ export default function Languages() {
 
   return (
     <section>
-      <h2 className="flex items-center gap-3 text-[1.75rem] sm:text-3xl font-medium text-heading mb-5 sm:mb-4">
-        Languages
-      </h2>
+      <SectionHeading>Languages</SectionHeading>
 
       {/* Plain list for screen readers; the typing greeting is decorative */}
       <ul className="sr-only">
@@ -68,7 +67,7 @@ export default function Languages() {
         {/* The greeting, in a chat bubble like Albina's replies in "Say hi" */}
         <div className="glass-card rounded-2xl rounded-bl-md px-5 py-3.5 sm:px-6 sm:py-4 min-h-[3.75rem] sm:min-h-[4.25rem] flex items-center">
           {shown ? (
-            <p className="text-lg sm:text-xl text-coffee-100">
+            <p className="text-lg sm:text-xl text-ink-100">
               {shown}
               <span className="ml-0.5 inline-block w-0.5 h-[1em] align-[-0.08em] bg-accent animate-pulse motion-reduce:hidden" />
             </p>
@@ -78,7 +77,7 @@ export default function Languages() {
               {[0, 150, 300].map((delay) => (
                 <span
                   key={delay}
-                  className="h-2.5 w-2.5 rounded-full bg-coffee-200/80 animate-bounce"
+                  className="h-2.5 w-2.5 rounded-full bg-ink-200/80 animate-bounce"
                   style={{ animationDelay: `${delay}ms` }}
                 />
               ))}
@@ -86,7 +85,7 @@ export default function Languages() {
           )}
         </div>
         {/* Small caption under the bubble, like a chat's sender line */}
-        <p className="mt-2 pl-2 text-sm sm:text-base text-stone-400">
+        <p className="mt-2 pl-2 font-mono text-xs sm:text-sm text-zinc-400">
           {current.name} · {current.level}
         </p>
       </div>

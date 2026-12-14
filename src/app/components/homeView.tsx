@@ -24,78 +24,50 @@ export const SECTION_SLUGS = [
   "say-hi",
 ] as const
 
-const small = "text-sm sm:text-base text-stone-400"
+// The bottom of every card: one short, quiet line
+function Preview({ line }: { line: string }) {
+  return (
+    <span className="block font-mono text-[0.6875rem] sm:text-xs text-zinc-400">
+      {line}
+    </span>
+  )
+}
 
 const items: DeckItem[] = [
   {
     slug: "experience",
     title: "Experience",
-    preview: (
-      <span>
-        <span className="block text-stone-200">Web Developer</span>
-        <span className={small}>Júní · since 2019</span>
-      </span>
-    ),
+    preview: <Preview line="Júní · since 2019" />,
     content: <Experience />,
   },
   {
     slug: "education",
     title: "Education",
-    preview: (
-      <span>
-        <span className="block text-stone-200">Computer Science</span>
-        <span className={small}>Reykjavík University</span>
-      </span>
-    ),
+    preview: <Preview line="Reykjavík University" />,
     content: <Education />,
   },
   {
     slug: "languages",
     title: "Languages",
-    preview: (
-      <span className="text-stone-200">
-        Hello <span className="text-accent">·</span> Halló{" "}
-        <span className="text-accent">·</span> Привет
-      </span>
-    ),
+    preview: <Preview line="EN · IS · RU" />,
     content: <Languages />,
   },
   {
     slug: "skills",
     title: "Skills",
-    preview: (
-      <span className="flex flex-wrap gap-1.5">
-        {skills.slice(0, 3).map((s) => (
-          <span
-            key={s}
-            className="rounded-full border border-accent/30 px-2 py-0.5 text-xs sm:text-sm text-stone-300"
-          >
-            {s}
-          </span>
-        ))}
-      </span>
-    ),
+    preview: <Preview line={`${skills.length} skills`} />,
     content: <Skills />,
   },
   {
     slug: "gallery",
     title: "Gallery",
-    preview: (
-      <span>
-        <span className="block text-stone-200">Mountains & lakes</span>
-        <span className={small}>and hot springs</span>
-      </span>
-    ),
+    preview: <Preview line="Mountains & lakes" />,
     content: <Gallery />,
   },
   {
     slug: "say-hi",
     title: "Say hi",
-    preview: (
-      <span className="self-start rounded-2xl rounded-bl-sm bg-accent/15 border border-accent/25 px-3 py-1.5 text-sm sm:text-base text-stone-200">
-        Hi there!
-      </span>
-    ),
+    preview: <Preview line="Send a message" />,
     content: <Contact />,
   },
 ]
@@ -109,11 +81,12 @@ export default function HomeView({ open }: { open: string | null }) {
       {/* Soft glow that follows the mouse */}
       <CursorGlow />
 
-      <main className="relative z-10 mx-auto w-full lg:w-2/3 flex-1 px-4 pt-16 sm:pt-20 pb-10">
+      <main className="relative z-10 mx-auto flex w-full lg:w-2/3 flex-1 flex-col px-4 pt-10 sm:pt-14 pb-4">
         <IntroFadeIn>
           <NameAndTitle />
         </IntroFadeIn>
-        <div className="mt-10 sm:mt-12">
+        {/* The cards fill whatever height is left, so the whole page fits one screen */}
+        <div className="mt-6 sm:mt-8 flex min-h-[260px] flex-1 flex-col">
           <CardDeck items={items} initial={open} />
         </div>
       </main>

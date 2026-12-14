@@ -15,6 +15,7 @@ import {
   useMotionValue,
   useReducedMotion,
 } from "framer-motion"
+import SectionHeading from "./sectionHeading"
 
 const photos = [
   {
@@ -48,7 +49,6 @@ const DRAG_FACTOR = 0.35 // degrees per pixel dragged
 const DRAG_THRESHOLD = 6 // pixels to move before deciding between spinning and scrolling
 const FRICTION = 0.95 // how much a flick slows down per 60fps frame
 const FRAME_MS = 1000 / 60
-const ENTRY_SPIN = 1.1 // starting speed of the one-time spin when the wheel comes into view (~one turn)
 
 export default function Gallery() {
   const rotation = useMotionValue(0)
@@ -67,12 +67,6 @@ export default function Gallery() {
   const lastX = useRef(0)
   const lastT = useRef(0)
   const velocity = useRef(0)
-
-  // The first time the wheel fades in, give it a fast spin that slows into the usual drift
-  const entered = useInView(wheelRef, { once: true, amount: 0.3 })
-  useEffect(() => {
-    if (entered && !reduceMotion) velocity.current = ENTRY_SPIN
-  }, [entered, reduceMotion])
 
   // Cards sized to the screen
   useEffect(() => {
@@ -101,7 +95,7 @@ export default function Gallery() {
     // Nothing to animate while off-screen or while being dragged
     if (!inView || dragging.current) return
 
-    // Slow automatic spin, plus any momentum from a flick or the entry spin on top of it,
+    // Slow automatic spin, plus any momentum from a flick on top of it,
     // so the wheel eases straight into its drift without stopping in between
     // (decay scaled by frame time so 60Hz and 120Hz feel the same)
     const base = reduceMotion ? 0 : AUTO_SPEED
@@ -168,9 +162,7 @@ export default function Gallery() {
 
   return (
     <section>
-      <h2 className="flex items-center gap-3 text-[1.75rem] sm:text-3xl font-medium text-heading mb-5 sm:mb-4">
-        Gallery
-      </h2>
+      <SectionHeading>Gallery</SectionHeading>
 
       <motion.div
         ref={wheelRef}

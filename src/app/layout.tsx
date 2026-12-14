@@ -1,9 +1,15 @@
 import type { Metadata, Viewport } from "next"
-import { Space_Grotesk } from "next/font/google"
+import { JetBrains_Mono, Sora } from "next/font/google"
 import "./globals.css"
 
-const grotesk = Space_Grotesk({
-  variable: "--font-grotesk-sans",
+// Code-style font for small labels and details: dates, places, card captions
+const mono = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin", "latin-ext", "cyrillic"],
+})
+
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
 })
 
@@ -26,7 +32,7 @@ export const metadata: Metadata = {
 // Browser bar on phones in the page background colour (--color-page in globals.css),
 // so it blends into the page
 export const viewport: Viewport = {
-  themeColor: "#0e0905",
+  themeColor: "#030204",
   colorScheme: "dark",
 }
 
@@ -37,7 +43,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${grotesk.variable} antialiased bg-page min-h-screen`}>
+      <body
+        className={`${sora.variable} ${mono.variable} antialiased bg-page min-h-screen`}
+      >
         {children}
       </body>
     </html>

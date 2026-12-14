@@ -1,3 +1,5 @@
+import SectionHeading from "./sectionHeading"
+
 const jobs = [
   {
     title: "Web Developer",
@@ -36,15 +38,13 @@ export default function Experience() {
 
   return (
     <section>
-      <h2 className="flex items-center gap-3 text-[1.75rem] sm:text-3xl font-medium text-heading mb-5 sm:mb-4">
-        Experience
-      </h2>
+      <SectionHeading>Experience</SectionHeading>
       <div className="grid gap-4 sm:grid-cols-2 text-lg sm:text-xl">
         {jobs.map((job) => (
           <div key={job.company} className="glass-card p-5">
             <h3>{job.title}</h3>
-            <p className="text-stone-300">{job.company}</p>
-            <p className="mt-2 text-sm sm:text-base text-stone-400">
+            <p className="text-zinc-300">{job.company}</p>
+            <p className="mt-2 font-mono text-xs sm:text-sm text-zinc-400">
               {formatYear(job.start)} –{" "}
               {job.end ? formatYear(job.end) : "Present"}
               <span className="mx-1.5">·</span>

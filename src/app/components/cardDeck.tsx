@@ -515,6 +515,41 @@ function SectionPage({
   const controls = useDragControls()
   const closeButton = useRef<HTMLButtonElement>(null)
 
+  // A swipe down anywhere on the page closes it too, when the page is scrolled to the
+  // top; otherwise the swipe just scrolls. The browser is stopped from taking the touch
+  // for scrolling (it would cancel the swipe), and the page follows the finger instead.
+  const body = useRef<HTMLDivElement>(null)
+  const swipe = useRef({ x: 0, y: 0, armed: false, pulling: false })
+  useEffect(() => {
+    const el = body.current
+    if (!el) return
+    const onStart = (e: TouchEvent) => {
+      const t = e.touches[0]
+      swipe.current = {
+        x: t.clientX,
+        y: t.clientY,
+        armed: e.touches.length === 1 && el.scrollTop <= 0,
+        pulling: false,
+      }
+    }
+    const onMove = (e: TouchEvent) => {
+      const s = swipe.current
+      if (!s.armed) return
+      const t = e.touches[0]
+      const dx = t.clientX - s.x
+      const dy = t.clientY - s.y
+      // Downward and mostly up/down: the page is being pulled, not scrolled
+      if (dy > 0 && dy > Math.abs(dx)) e.preventDefault()
+      else if (Math.abs(dx) + Math.abs(dy) > 6) s.armed = false
+    }
+    el.addEventListener("touchstart", onStart, { passive: true })
+    el.addEventListener("touchmove", onMove, { passive: false })
+    return () => {
+      el.removeEventListener("touchstart", onStart)
+      el.removeEventListener("touchmove", onMove)
+    }
+  }, [])
+
   // Dragging down shrinks the page and tilts it slightly, like a story being dismissed
   const y = useMotionValue(0)
   const scale = useTransform(y, [0, 500], [1, 0.8])
@@ -607,6 +642,18 @@ function SectionPage({
 
             {/* The section itself, faded in once the toss has mostly landed */}
             <motion.div
+              ref={body}
+              onPointerMove={(e) => {
+                const s = swipe.current
+                if (e.pointerType !== "touch" || !s.armed || s.pulling) return
+                const dx = e.clientX - s.x
+                const dy = e.clientY - s.y
+                // Past a few pixels down: hand the finger to the page's drag
+                if (dy > 8 && dy > Math.abs(dx)) {
+                  s.pulling = true
+                  controls.start(e)
+                }
+              }}
               className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain"
               initial={{ opacity: 0 }}
               animate={{

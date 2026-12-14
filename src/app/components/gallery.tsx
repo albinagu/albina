@@ -45,6 +45,9 @@ const ring = [...photos, ...photos]
 const STEP = 360 / ring.length
 
 const AUTO_SPEED = 0.0072 // degrees per millisecond (~50s per turn)
+// The wheel holds still while its page opens, then eases into its spin
+const SPIN_DELAY = 700 // ms
+const SPIN_EASE_IN = 1400 // ms
 const DRAG_FACTOR = 0.35 // degrees per pixel dragged
 const DRAG_THRESHOLD = 6 // pixels to move before deciding between spinning and scrolling
 const FRICTION = 0.95 // how much a flick slows down per 60fps frame
@@ -91,14 +94,16 @@ export default function Gallery() {
   const gap = card.w < 300 ? 12 : 24
   const radius = Math.round(card.w / 2 / Math.tan(Math.PI / ring.length)) + gap
 
-  useAnimationFrame((_, delta) => {
+  useAnimationFrame((time, delta) => {
     // Nothing to animate while off-screen or while being dragged
     if (!inView || dragging.current) return
 
     // Slow automatic spin, plus any momentum from a flick on top of it,
     // so the wheel eases straight into its drift without stopping in between
     // (decay scaled by frame time so 60Hz and 120Hz feel the same)
-    const base = reduceMotion ? 0 : AUTO_SPEED
+    // (time counts from when the page opened)
+    const ramp = Math.min(Math.max((time - SPIN_DELAY) / SPIN_EASE_IN, 0), 1)
+    const base = reduceMotion ? 0 : AUTO_SPEED * ramp * ramp
     rotation.set(rotation.get() + (base + velocity.current) * delta)
     velocity.current *= FRICTION ** (delta / FRAME_MS)
     if (Math.abs(velocity.current) < 0.0005) velocity.current = 0
@@ -164,7 +169,7 @@ export default function Gallery() {
     <section>
       <SectionHeading>Gallery</SectionHeading>
 
-      <motion.div
+      <div
         ref={wheelRef}
         className="relative overflow-x-clip py-10 select-none cursor-grab active:cursor-grabbing"
         style={{
@@ -172,10 +177,8 @@ export default function Gallery() {
           touchAction: "pan-y",
           visibility: measured ? "visible" : "hidden",
         }}
-        initial={{ opacity: 0, scale: 0.85 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.8 }}
+        // No entrance of its own: the page already fades its content in, and a second
+        // grow and fade on top of that made the 3D wheel flicker on phones
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -213,12 +216,13 @@ export default function Gallery() {
                 <Image
                   src={photo.src}
                   fill
-                  // All load right away: a photo loading mid-spin would flash from blurry to sharp
+                  // All load right away, and each fades in once loaded, instead of
+                  // swapping from a blurry stand-in to sharp (a visible flash on phones)
                   priority
-                  placeholder="blur"
+                  onLoad={(e) => e.currentTarget.classList.add("opacity-100")}
                   sizes="(max-width: 640px) 320px, (max-width: 1280px) 340px, 440px"
                   draggable={false}
-                  className="object-cover object-center pointer-events-none"
+                  className="object-cover object-center pointer-events-none opacity-0 transition-opacity duration-500"
                   alt={photo.alt}
                 />
                 {/* Light sheen across the photo, like it sits under glass */}
@@ -227,7 +231,7 @@ export default function Gallery() {
             </div>
           ))}
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   )
 }
